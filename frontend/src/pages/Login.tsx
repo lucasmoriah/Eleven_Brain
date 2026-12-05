@@ -8,11 +8,12 @@ export default function Login() {
   const [s, setS] = useState("");
   const [erro, setErro] = useState("");
   const [loading, setLoading] = useState(false);
-  const go = async (e: any) => {
-    e.preventDefault(); setErro(""); setLoading(true);
-    try { await entrar(u, s); } catch (x: any) { setErro(x.message); }
+  const acessar = async (usuario: string, senha: string) => {
+    setErro(""); setLoading(true);
+    try { await entrar(usuario, senha); } catch (x: any) { setErro(x.message); }
     setLoading(false);
   };
+  const go = (e: any) => { e.preventDefault(); acessar(u, s); };
   return (
     <div className="min-h-screen grid md:grid-cols-2">
       <div className="bg-side text-white flex flex-col items-center justify-center p-10 gap-3">
@@ -30,7 +31,12 @@ export default function Login() {
         <input type="password" value={s} onChange={(e) => setS(e.target.value)} className="mt-1 border border-slate-200 rounded-lg px-3 py-2.5 outline-none focus:border-brand-500" />
         {erro && <div className="mt-3 text-sm text-rose-700 bg-rose-50 rounded-lg p-2">{erro}</div>}
         <button disabled={!u || !s || loading} className="btn mt-6 justify-center">{loading && <Loader2 className="w-4 h-4 animate-spin" />}Entrar</button>
-        <div className="text-xs text-slate-400 mt-4">Demo: ESTAGIARIO1 / DJXI</div>
+        {/* TEMPORÁRIO: acesso de teste com a conta de demonstração; remover antes de uso real */}
+        <button type="button" disabled={loading} onClick={() => acessar("ESTAGIARIO1", "DJXI")}
+          className="mt-3 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 text-sm font-semibold px-3 py-2.5 hover:bg-amber-100 disabled:opacity-50">
+          Ambiente de teste — entrar sem login
+        </button>
+        <div className="text-xs text-slate-400 mt-2">Temporário: entra como estagiário de demonstração, só com dados fictícios.</div>
       </form>
     </div>
   );
