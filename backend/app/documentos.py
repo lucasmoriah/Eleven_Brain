@@ -14,7 +14,7 @@ BUCKET = os.environ.get("DOCS_BUCKET")
 LOCAL_BUCKET = os.path.join(os.path.dirname(__file__), "..", ".local_bucket")
 IMAGENS = {"png": "png", "jpg": "jpeg", "jpeg": "jpeg", "webp": "webp", "gif": "gif"}
 MAX_BYTES = 3 * 1024 * 1024
-MAX_TRECHOS = 12
+MAX_TRECHOS = 60
 PROMPT_IMAGEM = ("Descreva em português, de forma objetiva, o que este documento ou imagem mostra para uma triagem jurídica: tipo de documento, "
                  "datas, valores e partes visíveis. Transcreva o texto legível. Não invente o que não estiver visível; diga o que está ilegível.")
 
@@ -40,15 +40,24 @@ def _texto_pdf(dados):
 
 
 def _trechos(texto, tam=700):
+    """Divide o texto em trechos de até ~`tam` caracteres, sem descartar nada."""
     partes, atual = [], ""
-    for par in re.split(r"\n\s*\n|(?<=[.!?])\s+", re.sub(r"[ \t]+", " ", texto).strip()):
+    for par in re.split(r"\n\s*\n|\n|(?<=[.!?;])\s+", re.sub(r"[ \t]+", " ", texto).strip()):
+        while len(par) > tam:
+            corte = par.rfind(" ", 0, tam)
+            corte = corte if corte > tam // 2 else tam
+            if atual.strip():
+                partes.append(atual.strip())
+                atual = ""
+            partes.append(par[:corte].strip())
+            par = par[corte:].strip()
         if atual and len(atual) + len(par) > tam:
             partes.append(atual.strip())
             atual = ""
         atual += par + " "
     if atual.strip():
         partes.append(atual.strip())
-    return [p[:1500] for p in partes][:MAX_TRECHOS]
+    return partes
 
 
 def _vetor_termos(texto):
@@ -136,6 +145,9 @@ def enviar(body, usuario=None):
     for im in doc["imagens"]:
         im["analise"] = guardrails.mascarar(im["analise"])
     partes = _trechos(texto) if texto.strip() else []
+    if len(partes) > MAX_TRECHOS:
+        doc["lacunas"].append(f"Documento longo: só os {MAX_TRECHOS} primeiros trechos de {len(partes)} foram analisados. Divida o arquivo para analisar o restante.")
+        partes = partes[:MAX_TRECHOS]
     if partes:
         doc["vetorizacao"], vetores = vetorizar(partes)
         doc["trechos"] = [{"n": i + 1, "texto": p, "vetor": v, "origem": "análise da imagem" if doc["tipo"] == "imagem" else "texto"}
