@@ -26,7 +26,7 @@ def _relato(perguntas, docs=()):
     atual = next((t for t in reversed(tipos) if t != "outro"), "outro")  # o assunto vigente é o último identificado
     if docs and (atual == "outro" or (tipos[-1] == "outro" and PEDE_DOCUMENTO.search(perguntas[-1]))):
         # Sem assunto na conversa, ou em "analise o documento que enviei": vale o assunto do documento, se ele tiver um.
-        atual = next((t for _, t in docs if t != "outro"), atual)
+        atual = next((t for _, t in reversed(docs) if t != "outro"), atual)  # o anexo mais recente prevalece
     perguntas = [p for p, t in zip(perguntas, tipos) if t in (atual, "outro")]
     frases = [f.strip() for p in perguntas for f in re.split(r"(?<=[.!?])\s+|\n", p) if f.strip()]
     fatos = [f for f in map(_afirmado, frases) if f]
@@ -45,7 +45,7 @@ def _afirmado(frase):
     if not frase.endswith("?"):
         return frase
     *oracoes, pergunta = [o.strip() for o in re.split(r"[,;:]\s+", frase)]
-    if DUVIDA.match(pergunta):
+    if DUVIDA.match(pergunta) or re.search(r"(?i)\bou\b", pergunta):  # alternativa na pergunta: o fato está em dúvida
         return ""
     return ". ".join(o for o in oracoes if o and not CONDICIONAL.match(o))
 
