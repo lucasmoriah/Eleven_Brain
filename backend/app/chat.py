@@ -22,13 +22,24 @@ def _relato(perguntas):
     """Monta o relato da conversa para a camada de contexto.
     - Se a última mensagem trata de outro tipo de demanda, as anteriores são descartadas (mudança de assunto).
     - Frases interrogativas não são fatos: só entram quando a conversa não afirma nada."""
-    tipo = lambda t: extracao_demo.extrair(t).get("tipo_demanda") or "outro"
-    atual = tipo(perguntas[-1])
-    if atual != "outro":
-        perguntas = [p for p in perguntas if tipo(p) in (atual, "outro")]
+    tipos = [extracao_demo.extrair(p).get("tipo_demanda") or "outro" for p in perguntas]
+    atual = next((t for t in reversed(tipos) if t != "outro"), "outro")  # o assunto vigente é o último identificado
+    perguntas = [p for p, t in zip(perguntas, tipos) if t in (atual, "outro")]
     frases = [f.strip() for p in perguntas for f in re.split(r"(?<=[.!?])\s+|\n", p) if f.strip()]
-    fatos = [f for f in frases if not f.endswith("?")]
+    fatos = [f for f in map(_afirmado, frases) if f]
     return " ".join(fatos or frases), atual, not fatos
+
+
+CONDICIONAL = re.compile(r"(?i)^(e\s+)?(se|caso|quando|supondo|imagine|digamos)\b")
+
+
+def _afirmado(frase):
+    """Parte afirmada de uma frase. Em "Recebi a citação, o que faço?" o fato vem antes da pergunta;
+    hipóteses ("se eu for citada, ...") e perguntas diretas não afirmam nada."""
+    if not frase.endswith("?"):
+        return frase
+    oracoes = [o.strip() for o in re.split(r"[,;:]\s+", frase)[:-1]]
+    return ". ".join(o for o in oracoes if o and not CONDICIONAL.match(o))
 
 
 def _demo(ctx, trechos, lacunas):
