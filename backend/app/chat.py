@@ -35,7 +35,7 @@ def _relato(perguntas, docs=()):
 
 PEDE_DOCUMENTO = re.compile(r"(?i)\b(documento|anexo|anexei|arquivo|enviei|pdf|imagem|foto)\b")
 DUVIDA = re.compile(r"(?i)^(ou|certo|correto|n[eé]|n[aã]o [eé]|[eé] isso|ser[aá]|verdade|confere|mesmo)\b")
-CONDUTA = re.compile(r"(?i)\b(devo|deve|devemos|posso|pode|podemos|preciso|precisa|tenho que|tem que|o que|como|qual|quais|quando|quanto|onde|quem|vale|d[aá] para|[eé] melhor|melhor)\b")
+CONDUTA = re.compile(r"(?i)\b(devo|deve|devemos|posso|pode|podemos|preciso|precisa|tenho que|tem que|o que|como|qual|quais|quando|quanto|onde|quem|vale|d[aá] para|[eé] melhor|melhor)\b|\b\w{2,}(?:ar|er|ir)\b")  # verbo de conduta ou infinitivo ("contestar ou fazer acordo")
 CONDICIONAL = re.compile(r"(?i)^(e\s+)?(se|caso|quando|supondo|imagine|digamos)\b")
 
 
