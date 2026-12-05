@@ -91,6 +91,9 @@ def _sim(a, b):
 
 
 def _analisar_imagem(dados, fmt):
+    # Não há como mascarar dados pessoais nos pixels: a imagem só vai à IA de visão se ANALISE_IMAGENS=1.
+    if os.environ.get("ANALISE_IMAGENS") != "1":
+        return None, "Imagem guardada no bucket privado. Ela não é enviada à IA, porque dados pessoais na imagem não podem ser ocultados: confira a imagem manualmente."
     if not ia.ativo():
         return None, "Imagem guardada no bucket. Análise por IA de visão indisponível no modo demonstração: confira a imagem manualmente."
     try:
