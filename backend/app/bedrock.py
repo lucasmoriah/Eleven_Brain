@@ -40,6 +40,14 @@ def tool_call(model_id, system, user_text, tool_name, schema, max_tokens=1500):
     raise RuntimeError("modelo não retornou a ferramenta esperada")
 
 
+MODEL_EMBED_SEMENTE = "cohere.embed-multilingual-v3"  # modelo dos vetores de data/embeddings.json e dos gravados sem marca
+
+
+def mesmo_modelo(modelo):
+    """Vetores de modelos diferentes não são comparáveis, mesmo com a mesma dimensão."""
+    return (modelo or MODEL_EMBED_SEMENTE) == MODEL_EMBED
+
+
 def embed(texts, input_type):
     if MODEL_EMBED.startswith("amazon.titan-embed"):  # alternativa quando a conta não tem acesso ao Cohere
         return [json.loads(client().invoke_model(modelId=MODEL_EMBED, body=json.dumps({"inputText": guardrails.mascarar(t)}))["body"].read())["embedding"]

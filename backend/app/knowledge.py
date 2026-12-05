@@ -42,7 +42,10 @@ def salvar_caso(caso):
 
 
 def embedding_caso(caso):
-    return caso.get("embedding") or EMBEDDINGS.get(caso["id"])
+    from . import bedrock
+    if caso.get("embedding"):
+        return caso["embedding"] if bedrock.mesmo_modelo(caso.get("embedding_modelo")) else None
+    return EMBEDDINGS.get(caso["id"]) if bedrock.mesmo_modelo(None) else None
 
 
 def orientacoes():

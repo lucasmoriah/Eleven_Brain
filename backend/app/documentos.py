@@ -154,6 +154,7 @@ def enviar(body, usuario=None):
         partes = partes[:MAX_TRECHOS]
     if partes:
         doc["vetorizacao"], vetores = vetorizar(partes)
+        doc["modelo_embed"] = bedrock.MODEL_EMBED if doc["vetorizacao"] == "embedding" else None
         doc["trechos"] = [{"n": i + 1, "texto": p, "vetor": v, "origem": "análise da imagem" if doc["tipo"] == "imagem" else "texto"}
                           for i, (p, v) in enumerate(zip(partes, vetores))]
     # Os trechos (com vetores) são gravados em blocos separados do registro do documento.
@@ -186,14 +187,20 @@ def buscar(pergunta, ids, usuario=None, k=3, minimo=0.08):
     """Trechos dos documentos enviados mais próximos da pergunta."""
     docs = [d for d in (obter(i, usuario) for i in ids) if d]
     achados = []
-    for modo in {d["vetorizacao"] for d in docs if d["vetorizacao"]}:
-        q = vetorizar([pergunta], "search_query")
-        if q[0] != modo:
-            q = ("termos", [_vetor_termos(pergunta)])
-        for d in docs:
-            if d["vetorizacao"] == q[0]:
-                achados += [{"fonte": f"doc:{d['id']}#{t['n']}", "documento": d["nome"], "texto": t["texto"], "origem": t["origem"],
-                             "similaridade": round(_sim(q[1][0], t["vetor"]), 3)} for t in d["trechos"]]
+    q_emb, q_termos = None, _vetor_termos(pergunta)
+    for d in docs:
+        # embedding só é comparado com consulta do mesmo modelo; nos demais casos, termos do próprio trecho
+        usar_emb = d["vetorizacao"] == "embedding" and bedrock.mesmo_modelo(d.get("modelo_embed"))
+        if usar_emb and q_emb is None:
+            modo, v = vetorizar([pergunta], "search_query")
+            q_emb = v[0] if modo == "embedding" else False
+        for t in d["trechos"]:
+            if usar_emb and q_emb:
+                s = _sim(q_emb, t["vetor"])
+            else:
+                s = _sim(q_termos, t["vetor"] if isinstance(t["vetor"], dict) else _vetor_termos(t["texto"]))
+            achados.append({"fonte": f"doc:{d['id']}#{t['n']}", "documento": d["nome"], "texto": t["texto"], "origem": t["origem"],
+                            "similaridade": round(s, 3)})
     achados = sorted([a for a in achados if a["similaridade"] >= minimo], key=lambda a: -a["similaridade"])[:k]
     return achados, [f"{d['nome']}: {l}" for d in docs for l in d["lacunas"]]
 

@@ -45,7 +45,8 @@ def _afirmado(frase):
     if not frase.endswith("?"):
         return frase
     *oracoes, pergunta = [o.strip() for o in re.split(r"[,;:]\s+", frase)]
-    if DUVIDA.match(pergunta) or re.search(r"(?i)\bou\b", pergunta):  # alternativa na pergunta: o fato está em dúvida
+    # "citada, notificada ou só avisada?" põe o fato em dúvida; "devo contestar ou pagar?" pergunta o que fazer e mantém o fato
+    if DUVIDA.match(pergunta) or re.search(r"(?i)\bou (s[oó]|apenas|somente)\b", pergunta):
         return ""
     return ". ".join(o for o in oracoes if o and not CONDICIONAL.match(o))
 

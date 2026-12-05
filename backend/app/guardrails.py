@@ -5,7 +5,7 @@ import re
 PADROES = [
     ("email", re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")),
     # Dados bancários vêm antes de CPF/CNPJ: senão um trecho de 11 ou 14 dígitos da conta seria trocado e o resto sobraria.
-    ("conta_bancaria", re.compile(r"(?i)\b(?:ag[êe]ncia|conta(?: corrente| poupança)?|c/c|chave pix)\b\s*(?:n[ºo°.]*\s*)?:?\s*[\d./-]{4,}")),
+    ("conta_bancaria", re.compile(r"(?i)\b(?:ag[êe]ncia|conta(?: corrente| poupança)?|c/c|chave pix)\b\s*(?:n[ºo°.]*\s*)?:?\s*(?!\d{1,2}/\d{1,2}/\d{2,4}\b)[\d./-]{4,}")),
     ("cnpj", re.compile(r"\b\d{2}\.?\d{3}\.?\d{3}/\d{4}-?\d{2}\b|(?<!\d)\d{14}(?!\d)")),
     ("cpf", re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b|(?<!\d)\d{11}(?!\d)|(?<!\d)\d{9}-\d{2}(?!\d)")),
     ("cartao", re.compile(r"\b(?:\d{4}[ .-]){3}\d{4}\b")),
