@@ -1,0 +1,720 @@
+[
+ {
+  "id": "J01",
+  "processo": "1006433-76.2020.8.26.0624",
+  "instancia": "1º grau",
+  "classe": "Despejo por Falta de Pagamento",
+  "orgao": "3ª Vara Cível, Foro de Tatuí",
+  "data": "2021-06-18",
+  "tema": "Despejo por falta de pagamento",
+  "tipos_demanda": [
+   "locacao_inadimplencia"
+  ],
+  "resultado": "parcialmente_procedente",
+  "tese": "Pandemia não afasta aluguéis sem prova concreta de dificuldade econômica; pagamento só se prova por documento.",
+  "fundamentos": [
+   "Artigo 373, inciso I, do Código de Processo Civil - ônus da prova do autor quanto aos fatos constitutivos de seu direito",
+   "Artigo 320 do Código Civil - locatário deve comprovar pagamento mediante documentação bancária",
+   "Jurisprudência do TJSP sobre inaplicabilidade da teoria da imprevisão em locações, pois a pandemia afetou ambas as partes e não foi comprovada desproporção manifesta"
+  ],
+  "link": "https://esaj.tjsp.jus.br/cjpg/pesquisar.do?dadosConsulta.nuProcesso=1006433-76.2020.8.26.0624",
+  "origem": "TJSP – Consulta de Julgados de 1º Grau (e-SAJ)",
+  "linha": "rigor_probatorio"
+ },
+ {
+  "id": "J02",
+  "processo": "0049088-87.2012.8.26.0001",
+  "instancia": "1º grau",
+  "classe": "Despejo por Falta de Pagamento Cumulado Com Cobrança",
+  "orgao": "1ª Vara Cível, Foro Regional I - Santana",
+  "data": "2014-10-16",
+  "tema": "Despejo por falta de pagamento",
+  "tipos_demanda": [
+   "locacao_inadimplencia"
+  ],
+  "resultado": "improcedente",
+  "tese": "Sem prova da relação locatícia e da legitimidade do autor, o despejo é improcedente.",
+  "fundamentos": [
+   "Artigo 333 do Código de Processo Civil: ônus da prova incumbe ao autor para provar os fatos constitutivos de seu direito",
+   "Artigo 5º da Lei nº 8.245/91: despejo é ação adequada à recuperação de imóvel ocupado em decorrência de relação locatícia, que não foi comprovada",
+   "Princípio de que o autor não pode pleitear direito alheio em nome próprio sem estar devidamente habilitado, especialmente em caso de herança com múltiplos herdeiros"
+  ],
+  "link": "https://esaj.tjsp.jus.br/cjpg/pesquisar.do?dadosConsulta.nuProcesso=0049088-87.2012.8.26.0001",
+  "origem": "TJSP – Consulta de Julgados de 1º Grau (e-SAJ)",
+  "linha": "rigor_probatorio"
+ },
+ {
+  "id": "J03",
+  "processo": "1011591-51.2014.8.26.0001",
+  "instancia": "1º grau",
+  "classe": "Despejo por Falta de Pagamento Cumulado Com Cobrança",
+  "orgao": "8ª Vara Cível, Foro Regional I - Santana",
+  "data": "2014-09-10",
+  "tema": "Despejo por falta de pagamento",
+  "tipos_demanda": [
+   "locacao_inadimplencia"
+  ],
+  "resultado": "procedente",
+  "tese": "Despejo procedente pela confissão da inadimplência, abatendo apenas os pagamentos comprovados e a caução.",
+  "fundamentos": [
+   "Artigo 9º, inciso III, da Lei 8.245/91 (Lei de Locações) - rescisão por falta de pagamento",
+   "Confissão da ré quanto à cessação dos pagamentos a partir de janeiro de 2014",
+   "Falta de comprovação de pagamentos e de emenda da mora no prazo legal"
+  ],
+  "link": "https://esaj.tjsp.jus.br/cjpg/pesquisar.do?dadosConsulta.nuProcesso=1011591-51.2014.8.26.0001",
+  "origem": "TJSP – Consulta de Julgados de 1º Grau (e-SAJ)",
+  "linha": "rigor_probatorio"
+ },
+ {
+  "id": "J04",
+  "processo": "1007701-97.2022.8.26.0624",
+  "instancia": "1º grau",
+  "classe": "Despejo por Falta de Pagamento Cumulado Com Cobrança",
+  "orgao": "2ª Vara Cível, Foro de Tatuí",
+  "data": "2022-12-16",
+  "tema": "Despejo por inadimplência locatícia",
+  "tipos_demanda": [
+   "locacao_inadimplencia"
+  ],
+  "resultado": "procedente",
+  "tese": "Revelia gera presunção de veracidade; despejo com 15 dias para desocupação voluntária.",
+  "fundamentos": [
+   "Revelia: presunção de veracidade das alegações de fato conforme CPC art. 344",
+   "Lei nº 8.245/1991 art. 23: obrigações do locatário incluindo pagamento de aluguéis",
+   "Correção monetária e juros de mora de 12% ao ano conforme CC art. 406 c/c CTN art. 161, § 1º"
+  ],
+  "link": "https://esaj.tjsp.jus.br/cjpg/pesquisar.do?dadosConsulta.nuProcesso=1007701-97.2022.8.26.0624",
+  "origem": "TJSP – Consulta de Julgados de 1º Grau (e-SAJ)",
+  "linha": "formalista"
+ },
+ {
+  "id": "J05",
+  "processo": "1045393-27.2020.8.26.0002",
+  "instancia": "1º grau",
+  "classe": "Despejo por Falta de Pagamento Cumulado Com Cobrança",
+  "orgao": "7ª Vara Cível, Foro Regional II - Santo Amaro",
+  "data": "2020-11-18",
+  "tema": "Despejo por inadimplência e sub-rogação locatícia",
+  "tipos_demanda": [
+   "locacao_inadimplencia"
+  ],
+  "resultado": "procedente",
+  "tese": "Sub-rogação da locação exige notificação escrita ao locador (art. 12, §1º, Lei 8.245/91); sem ela, o locatário original continua obrigado.",
+  "fundamentos": [
+   "Art. 12 e §1º da Lei 8.245/91 - exigência de notificação escrita ao locador e fiador para eficácia da sub-rogação em caso de separação de fato",
+   "Jurisprudência do TJSP (Apelações nº 1001595-25.2018.8.26.0248 e nº 1001919-69.2016.8.26.0576) - impossibilidade de sub-rogação sem comunicação escrita",
+   "Ausência de comprovação nos autos da comunicação por escrito aos locadores"
+  ],
+  "link": "https://esaj.tjsp.jus.br/cjpg/pesquisar.do?dadosConsulta.nuProcesso=1045393-27.2020.8.26.0002",
+  "origem": "TJSP – Consulta de Julgados de 1º Grau (e-SAJ)",
+  "linha": "formalista"
+ },
+ {
+  "id": "J06",
+  "processo": "0012987-17.2013.8.26.0001",
+  "instancia": "1º grau",
+  "classe": "Despejo",
+  "orgao": "8ª Vara Cível, Foro Regional I - Santana",
+  "data": "2014-09-10",
+  "tema": "Despejo por denúncia vazia",
+  "tipos_demanda": [
+   "locacao_inadimplencia"
+  ],
+  "resultado": "extinto_sem_merito",
+  "tese": "Despejo por denúncia vazia sem notificação prévia ao locatário é extinto sem mérito.",
+  "fundamentos": [
+   "Art. 267, VI do CPC (extinção do processo sem resolução do mérito)",
+   "Art. 390 do CPC (incidente de falsidade deve ser arguido em contestação, não por reconvenção)",
+   "Jurisprudência do TJSP: notificação premonitória é condição inarredável para ajuizamento e procedência de despejo por denúncia vazia (Apelação Cível nº 992.09.079202-4)"
+  ],
+  "link": "https://esaj.tjsp.jus.br/cjpg/pesquisar.do?dadosConsulta.nuProcesso=0012987-17.2013.8.26.0001",
+  "origem": "TJSP – Consulta de Julgados de 1º Grau (e-SAJ)",
+  "linha": "formalista"
+ },
+ {
+  "id": "J07",
+  "processo": "1017336-12.2014.8.26.0001",
+  "instancia": "1º grau",
+  "classe": "Despejo",
+  "orgao": "4ª Vara Cível, Foro Regional I - Santana",
+  "data": "2014-09-15",
+  "tema": "Despejo por Denúncia Vazia",
+  "tipos_demanda": [
+   "locacao_inadimplencia"
+  ],
+  "resultado": "procedente",
+  "tese": "Concordância do locatário com a desocupação permite prazo de seis meses (art. 61, Lei 8.245/91).",
+  "fundamentos": [
+   "Lei nº 8.245/91, artigo 61 - concessão de prazo de 6 meses para desocupação quando o locatário manifesta concordância",
+   "Lei nº 8.245/91, artigo 46, § 2º - disciplina da denúncia vazia",
+   "Artigo 330, inciso I, do Código de Processo Civil - julgamento imediato sem necessidade de audiência"
+  ],
+  "link": "https://esaj.tjsp.jus.br/cjpg/pesquisar.do?dadosConsulta.nuProcesso=1017336-12.2014.8.26.0001",
+  "origem": "TJSP – Consulta de Julgados de 1º Grau (e-SAJ)",
+  "linha": "conciliador"
+ },
+ {
+  "id": "J08",
+  "processo": "1014993-43.2014.8.26.0001",
+  "instancia": "1º grau",
+  "classe": "Despejo por Falta de Pagamento",
+  "orgao": "3ª Vara Cível, Foro Regional I - Santana",
+  "data": "2015-03-25",
+  "tema": "Despejo por falta de pagamento de aluguel",
+  "tipos_demanda": [
+   "locacao_inadimplencia"
+  ],
+  "resultado": "parcialmente_procedente",
+  "tese": "Despejo procedente com abatimento da caução, mas reconvenção do locatário por dano moral acolhida: as obrigações do locador também são exigidas.",
+  "fundamentos": [
+   "Contrato de locação (fls. 15/20) comprovando a relação jurídica e as obrigações assumidas",
+   "Art. 22, incisos I e II da Lei 8.245/91 (Lei de Locações), que obriga o locador a garantir o pleno uso e gozo pacífico do imóvel locado",
+   "Cláusula IX do contrato de locação, que prevê a restituição da caução quando da desocupação, se não houver débito locatício"
+  ],
+  "link": "https://esaj.tjsp.jus.br/cjpg/pesquisar.do?dadosConsulta.nuProcesso=1014993-43.2014.8.26.0001",
+  "origem": "TJSP – Consulta de Julgados de 1º Grau (e-SAJ)",
+  "linha": "conciliador"
+ },
+ {
+  "id": "J09",
+  "processo": "0008886-90.2014.8.26.0650",
+  "instancia": "1º grau",
+  "classe": "Procedimento Comum Cível",
+  "orgao": "1ª Vara, Foro de Valinhos",
+  "data": "2023-06-27",
+  "tema": "Sublocação com aluguel excessivo",
+  "tipos_demanda": [
+   "locacao_inadimplencia"
+  ],
+  "resultado": "parcialmente_procedente",
+  "tese": "Aluguel de sublocação acima da locação original viola norma de ordem pública (art. 21, Lei 8.245/91); o excesso deve ser devolvido.",
+  "fundamentos": [
+   "Art. 21 da Lei nº 8.245/91: o aluguel da sublocação não poderá exceder o da locação originária",
+   "Princípio da autonomia da vontade com limites legais: normas de ordem pública não podem ser contornadas por acordo das partes",
+   "Jurisprudência do TJSP (Apelação Cível 1003156-22.2018.8.26.0010): reconhecimento de enriquecimento sem causa e limitação do aluguel ao valor da locação originária"
+  ],
+  "link": "https://esaj.tjsp.jus.br/cjpg/pesquisar.do?dadosConsulta.nuProcesso=0008886-90.2014.8.26.0650",
+  "origem": "TJSP – Consulta de Julgados de 1º Grau (e-SAJ)",
+  "linha": "protetivo"
+ },
+ {
+  "id": "J10",
+  "processo": "1001289-93.2024.8.26.0006",
+  "instancia": "1º grau",
+  "classe": "Procedimento Comum Cível",
+  "orgao": "1ª Vara Cível, Foro Regional V - São Miguel Paulista",
+  "data": "2025-11-27",
+  "tema": "Atraso na entrega de produto e dano moral",
+  "tipos_demanda": [
+   "consumidor_produto_defeito"
+  ],
+  "resultado": "procedente",
+  "tese": "Atraso na entrega de bem essencial ao trabalho ultrapassa o mero inadimplemento e gera dano moral; ônus da prova invertido (CDC 6º, VIII).",
+  "fundamentos": [
+   "Art. 2º e 3º do Código de Defesa do Consumidor - caracterização da relação de consumo",
+   "Art. 6º, VIII, do CDC - inversão do ônus da prova pela hipossuficiência informacional do consumidor",
+   "Jurisprudência do Superior Tribunal de Justiça - inadimplemento contratual gera dano moral quando ultrapassa o mero dissabor e invade a esfera dos direitos da personalidade, especialmente honra e imagem profissional"
+  ],
+  "link": "https://esaj.tjsp.jus.br/cjpg/pesquisar.do?dadosConsulta.nuProcesso=1001289-93.2024.8.26.0006",
+  "origem": "TJSP – Consulta de Julgados de 1º Grau (e-SAJ)",
+  "linha": "protetivo"
+ },
+ {
+  "id": "J11",
+  "processo": "1014905-60.2018.8.26.0002",
+  "instancia": "1º grau",
+  "classe": "Procedimento Comum Cível",
+  "orgao": "10ª Vara Cível, Foro Regional II - Santo Amaro",
+  "data": "2022-06-24",
+  "tema": "Vício de qualidade em venda de veículo",
+  "tipos_demanda": [
+   "consumidor_produto_defeito"
+  ],
+  "resultado": "parcialmente_procedente",
+  "tese": "Vício de qualidade gera abatimento do preço (CDC 18, §1º, III), mas inadimplemento contratual sozinho não gera dano moral.",
+  "fundamentos": [
+   "Art. 18, § 1º, inciso III, do Código de Defesa do Consumidor - abatimento proporcional do preço em caso de vício de qualidade",
+   "Documentos de fls. 43 comprovando o compromisso da ré em realizar a troca do veículo",
+   "REsp 202.504-SP do STJ - inadimplemento contratual por si só não gera dano moral sem violação a direitos de personalidade"
+  ],
+  "link": "https://esaj.tjsp.jus.br/cjpg/pesquisar.do?dadosConsulta.nuProcesso=1014905-60.2018.8.26.0002",
+  "origem": "TJSP – Consulta de Julgados de 1º Grau (e-SAJ)",
+  "linha": "rigor_probatorio"
+ },
+ {
+  "id": "J12",
+  "processo": "1010078-75.2020.8.26.0506",
+  "instancia": "1º grau",
+  "classe": "Procedimento Comum Cível",
+  "orgao": "9ª Vara Cível, Foro de Ribeirão Preto",
+  "data": "2021-07-12",
+  "tema": "Rescisão de contrato de venda de veículo usado",
+  "tipos_demanda": [
+   "consumidor_produto_defeito"
+  ],
+  "resultado": "improcedente",
+  "tese": "Sem prova de reclamação dentro do prazo de garantia, o direito de reclamar do vício decai (CDC art. 26).",
+  "fundamentos": [
+   "Art. 26 da Lei 8.078/90 (CDC) - prazo de reclamação de vícios em produtos",
+   "Art. 27 do CDC - prazo prescricional de 5 anos para ação de reparação de danos",
+   "Art. 434 do CPC - ônus da prova incumbe à parte instruir petição inicial ou contestação com documentos que provem suas alegações"
+  ],
+  "link": "https://esaj.tjsp.jus.br/cjpg/pesquisar.do?dadosConsulta.nuProcesso=1010078-75.2020.8.26.0506",
+  "origem": "TJSP – Consulta de Julgados de 1º Grau (e-SAJ)",
+  "linha": "formalista"
+ },
+ {
+  "id": "J13",
+  "processo": "1009660-66.2024.8.26.0161",
+  "instancia": "1º grau",
+  "classe": "Procedimento Comum Cível",
+  "orgao": "2ª Vara Cível, Foro de Diadema",
+  "data": "2025-07-07",
+  "tema": "Inscrição indevida em cadastro de proteção",
+  "tipos_demanda": [
+   "consumidor_negativacao",
+   "consumidor_bancario"
+  ],
+  "resultado": "parcialmente_procedente",
+  "tese": "Débito declarado inexigível, mas sem dano moral porque havia restrições legítimas anteriores (Súmula 385/STJ).",
+  "fundamentos": [
+   "Súmula STJ 385: da anotação irregular em cadastro de proteção ao crédito, não cabe indenização por dano moral quando preexistente legítima inscrição",
+   "Ônus da prova do crédito compete a quem o exige - nada veio aos autos comprovando a relação jurídica",
+   "Negligência da ré na contratação e, com maior negligência, no ato de cobrança sem verificar hipótese de fraude"
+  ],
+  "link": "https://esaj.tjsp.jus.br/cjpg/pesquisar.do?dadosConsulta.nuProcesso=1009660-66.2024.8.26.0161",
+  "origem": "TJSP – Consulta de Julgados de 1º Grau (e-SAJ)",
+  "linha": "rigor_probatorio"
+ },
+ {
+  "id": "J14",
+  "processo": "1010256-15.2024.8.26.0011",
+  "instancia": "1º grau",
+  "classe": "Procedimento Comum Cível",
+  "orgao": "4ª Vara Cível, Foro Regional XI - Pinheiros",
+  "data": "2024-10-22",
+  "tema": "Práticas abusivas em cartão de crédito",
+  "tipos_demanda": [
+   "consumidor_negativacao",
+   "consumidor_bancario"
+  ],
+  "resultado": "parcialmente_procedente",
+  "tese": "Inclusão apenas no 'Serasa Limpa Nome' não é negativação; dívida inexigível, sem dano moral.",
+  "fundamentos": [
+   "Artigo 487, III, 'a' do CPC - resolução do mérito",
+   "Comprovação do acordo celebrado e adimplemento integral pela autora (fls. 58, 60/68)",
+   "Ausência de negativação em órgão de restrição ao crédito - inclusão apenas em 'Serasa Limpa Nome' não constitui restrição ao crédito (fl. 39)"
+  ],
+  "link": "https://esaj.tjsp.jus.br/cjpg/pesquisar.do?dadosConsulta.nuProcesso=1010256-15.2024.8.26.0011",
+  "origem": "TJSP – Consulta de Julgados de 1º Grau (e-SAJ)",
+  "linha": "rigor_probatorio"
+ },
+ {
+  "id": "J15",
+  "processo": "1048662-24.2023.8.26.0114",
+  "instancia": "1º grau",
+  "classe": "Procedimento Comum Cível",
+  "orgao": "3ª Vara Cível, Foro de Campinas",
+  "data": "2024-05-15",
+  "tema": "Fraude bancária e responsabilidade civil",
+  "tipos_demanda": [
+   "consumidor_negativacao",
+   "consumidor_bancario"
+  ],
+  "resultado": "improcedente",
+  "tese": "Operações com cartão e senha pessoal indicam culpa exclusiva do consumidor; banco não responde.",
+  "fundamentos": [
+   "Artigo 8º do Código de Defesa do Consumidor - segurança no fornecimento de serviços",
+   "Artigos 12, §3º, III e 14, §3º, II do CDC - causas excludentes de responsabilidade (culpa exclusiva do consumidor)",
+   "Súmula 297 do STJ - aplicabilidade do CDC às instituições financeiras"
+  ],
+  "link": "https://esaj.tjsp.jus.br/cjpg/pesquisar.do?dadosConsulta.nuProcesso=1048662-24.2023.8.26.0114",
+  "origem": "TJSP – Consulta de Julgados de 1º Grau (e-SAJ)",
+  "linha": "rigor_probatorio"
+ },
+ {
+  "id": "J16",
+  "processo": "1003051-83.2020.8.26.0007",
+  "instancia": "1º grau",
+  "classe": "Procedimento Comum Cível",
+  "orgao": "4ª Vara Cível, Foro Regional VII - Itaquera",
+  "data": "2020-08-11",
+  "tema": "Prescrição de débito de cartão de crédito",
+  "tipos_demanda": [
+   "consumidor_negativacao",
+   "consumidor_bancario"
+  ],
+  "resultado": "improcedente",
+  "tese": "Prescrição atinge a cobrança judicial, não a dívida; cobrança administrativa de débito prescrito é admitida.",
+  "fundamentos": [
+   "Artigo 206, §5º, inciso I do Código Civil: prescrição em 5 anos para cobrança de dívida em instrumento particular",
+   "Súmula 323 do STJ: inscrição em cadastro de proteção ao crédito pode ser mantida até 5 anos, independentemente da prescrição da execução",
+   "REsp 1.694.322-SP do STJ: prescrição atinge a pretensão de cobrança, não o direito subjetivo em si"
+  ],
+  "link": "https://esaj.tjsp.jus.br/cjpg/pesquisar.do?dadosConsulta.nuProcesso=1003051-83.2020.8.26.0007",
+  "origem": "TJSP – Consulta de Julgados de 1º Grau (e-SAJ)",
+  "linha": "formalista"
+ },
+ {
+  "id": "J17",
+  "processo": "XXXXXXX-96.2021.8.26.0564",
+  "instancia": "2º grau",
+  "classe": "Apelação Cível",
+  "orgao": "33ª Câmara de Direito Privado",
+  "data": "2023-02-24",
+  "tema": null,
+  "tipos_demanda": [
+   "locacao_inadimplencia"
+  ],
+  "resultado": "provido",
+  "tese": "Vistoria de saída vale como prova quando o locatário foi avisado da data e não compareceu; retenção da caução para reparos é devida.",
+  "fundamentos": [
+   "Danos que extrapolam o desgaste natural (art. 23, III, Lei 8.245/91)",
+   "Ônus do locatário de comprovar abusividade dos valores (art. 373, II, CPC)"
+  ],
+  "link": "https://www.legjur.com/jurisprudencia/206.4684.3664.2791/tjsp-apelacao-locacao-residencial-acao-de-resc",
+  "origem": "LegJur (ementa pública)",
+  "linha": "rigor_probatorio"
+ },
+ {
+  "id": "J18",
+  "processo": "4000453-63.2025.8.26.0223",
+  "instancia": "Colégio Recursal",
+  "classe": "Recurso Inominado Cível",
+  "orgao": "5ª Turma Recursal Cível",
+  "data": "2026-10-29",
+  "tema": null,
+  "tipos_demanda": [
+   "locacao_inadimplencia"
+  ],
+  "resultado": "parcialmente provido",
+  "tese": "Vistoria final unilateral não prova danos; caução atualizada pela poupança, mas compensa aluguel vencido e contas comprovadas. Dano moral afastado.",
+  "fundamentos": [
+   "Vistoria unilateral sem participação do locatário",
+   "Compensação de débitos locatícios comprovados com a caução"
+  ],
+  "link": "https://precedentes.com.br/decisao/c2e3969c-0cc8-4f56-8df4-2b5183ca0b7d",
+  "origem": "Precedentes.com.br (ementa pública)",
+  "linha": "conciliador"
+ },
+ {
+  "id": "J19",
+  "processo": "XXXXX-18.2023.8.26.0506",
+  "instancia": "2º grau",
+  "classe": "Embargos de Declaração Cível",
+  "orgao": "31ª Câmara de Direito Privado",
+  "data": null,
+  "tema": null,
+  "tipos_demanda": [
+   "locacao_inadimplencia"
+  ],
+  "resultado": "acolhidos",
+  "tese": "Vistoria final feita sem ciência prévia do locatário não serve para imputar danos; viola contraditório e boa-fé objetiva.",
+  "fundamentos": [
+   "Art. 23, III, Lei 8.245/91",
+   "Contraditório, ampla defesa e boa-fé objetiva"
+  ],
+  "link": "https://www.jusbrasil.com.br/jurisprudencia/tj-sp/3689356507",
+  "origem": "Jusbrasil (ementa pública)",
+  "linha": "protetivo"
+ },
+ {
+  "id": "J20",
+  "processo": "XXXXX-74.2023.8.26.0002",
+  "instancia": "2º grau",
+  "classe": "Apelação Cível",
+  "orgao": "TJSP – Câmara de Direito Privado",
+  "data": null,
+  "tema": null,
+  "tipos_demanda": [
+   "locacao_inadimplencia"
+  ],
+  "resultado": "provido",
+  "tese": "Laudo de saída sem assinatura dos locatários e fotos sem data não provam danos; ônus do locador (art. 373, I, CPC).",
+  "fundamentos": [
+   "Art. 373, I, CPC",
+   "Laudo unilateral ineficaz como prova"
+  ],
+  "link": "https://www.jusbrasil.com.br/jurisprudencia/tj-sp/3387514401",
+  "origem": "Jusbrasil (ementa pública)",
+  "linha": "protetivo"
+ },
+ {
+  "id": "J21",
+  "processo": "1024445-80.2015.8.26.0506",
+  "instancia": "2º grau",
+  "classe": "Apelação Cível",
+  "orgao": "26ª Câmara de Direito Privado",
+  "data": "2019-03-13",
+  "tema": null,
+  "tipos_demanda": [
+   "locacao_inadimplencia"
+  ],
+  "resultado": "provido",
+  "tese": "Cobrança de danos exige vistoria de saída com ciência do locatário ou perícia contemporânea ao fim da locação.",
+  "fundamentos": [
+   "Vistoria de saída unilateral",
+   "Necessidade de perícia contemporânea"
+  ],
+  "link": "https://planilha.tramitacaointeligente.com.br/blog/jurisprudencia/10244458020158260506-13032019-tjsp-26a-camara-de-direito-privado-apelacao-civel-1024445-8020158260506-rel-vianna-cotrim-julgado-em-13032019",
+  "origem": "Tramitação Inteligente (ementa pública)",
+  "linha": "protetivo"
+ },
+ {
+  "id": "J22",
+  "processo": "XXXXXXX-31.2025.8.26.0037",
+  "instancia": "2º grau",
+  "classe": "Apelação Cível",
+  "orgao": "28ª Câmara de Direito Privado",
+  "data": "2026-03-16",
+  "tema": null,
+  "tipos_demanda": [
+   "locacao_inadimplencia"
+  ],
+  "resultado": "desprovido",
+  "tese": "Revelia mantida; alegar pagamentos só na apelação é inovação recursal; purgação da mora exige depósito integral com custas e honorários.",
+  "fundamentos": [
+   "Arts. 344 e 345, CPC",
+   "Art. 62, II, Lei 8.245/91"
+  ],
+  "link": "https://www.legjur.com/jurisprudencia/904.2732.9376.3434/tjsp-apelacao-civel-locacao-residencial-despe",
+  "origem": "LegJur (ementa pública)",
+  "linha": "formalista"
+ },
+ {
+  "id": "J23",
+  "processo": null,
+  "instancia": "2º grau",
+  "classe": "Apelação Cível",
+  "orgao": "TJSP – Câmara de Direito Privado",
+  "data": null,
+  "tema": null,
+  "tipos_demanda": [
+   "locacao_inadimplencia"
+  ],
+  "resultado": "desprovido",
+  "tese": "Caução é garantia, não pagamento antecipado: não pode ser descontada para purgar a mora.",
+  "fundamentos": [
+   "Natureza de garantia da caução",
+   "Purgação insuficiente"
+  ],
+  "link": "https://www.legjur.com/jurisprudencia/317.1938.6978.9129/tjsp-locacao-despejo-por-falta-de-pagamento-cumulad",
+  "origem": "LegJur (ementa pública)",
+  "linha": "formalista"
+ },
+ {
+  "id": "J24",
+  "processo": null,
+  "instancia": "2º grau",
+  "classe": "Apelação Cível",
+  "orgao": "TJSP – Câmara de Direito Privado",
+  "data": null,
+  "tema": null,
+  "tipos_demanda": [
+   "locacao_inadimplencia"
+  ],
+  "resultado": "parcialmente provido",
+  "tese": "Sem pagar as custas a purgação não é integral (art. 62, II), mas a quitação aceita pela locadora afasta os honorários.",
+  "fundamentos": [
+   "Art. 62, II, Lei 8.245/91",
+   "Concordância da locadora com os valores pagos"
+  ],
+  "link": "https://www.legjur.com/jurisprudencia/595.8415.1386.0134/tjsp-apelacao-locacao-residencial-acao-de-desp",
+  "origem": "LegJur (ementa pública)",
+  "linha": "formalista"
+ },
+ {
+  "id": "J25",
+  "processo": "1013790-86.2022.8.26.0576",
+  "instancia": "2º grau",
+  "classe": "Apelação Cível",
+  "orgao": "TJSP – Câmara de Direito Privado",
+  "data": null,
+  "tema": null,
+  "tipos_demanda": [
+   "locacao_inadimplencia"
+  ],
+  "resultado": "provido",
+  "tese": "Com acordo de parcelamento dos aluguéis, o processo deve ser suspenso até o cumprimento integral (art. 313, II, CPC), e não extinto.",
+  "fundamentos": [
+   "Art. 313, II, CPC"
+  ],
+  "link": "https://conjur.com.br/2023-jul-21/tj-sp-suspende-acao-cumprimento-integral-acordo-pagamento/",
+  "origem": "Consultor Jurídico (notícia com acórdão)",
+  "linha": "conciliador"
+ },
+ {
+  "id": "J26",
+  "processo": "XXXXXXX-59.2023.8.26.0348",
+  "instancia": "2º grau",
+  "classe": "Apelação Cível",
+  "orgao": "30ª Câmara de Direito Privado",
+  "data": null,
+  "tema": null,
+  "tipos_demanda": [
+   "locacao_inadimplencia"
+  ],
+  "resultado": "desprovido",
+  "tese": "Pagamentos parciais não descaracterizam a mora nem impedem o despejo; só reduzem o débito na liquidação.",
+  "fundamentos": [
+   "Acordo extrajudicial não aperfeiçoado",
+   "Abatimento dos valores comprovadamente pagos"
+  ],
+  "link": "https://www.legjur.com/jurisprudencia/990.9402.6833.6584/tjsp-apelacao-direito-civil-locacao-residencial-",
+  "origem": "LegJur (ementa pública)",
+  "linha": "rigor_probatorio"
+ },
+ {
+  "id": "J27",
+  "processo": "1014012-66.2024.8.26.0032",
+  "instancia": "Colégio Recursal",
+  "classe": "Apelação Cível",
+  "orgao": "Núcleo de Justiça 4.0 – Turma II (Direito Privado 2)",
+  "data": "2025-04-04",
+  "tema": null,
+  "tipos_demanda": [
+   "consumidor_negativacao",
+   "consumidor_bancario"
+  ],
+  "resultado": "provido",
+  "tese": "Banco que não prova a contratação responde pela fraude (Súmula 479/STJ); dano moral reconhecido e majorado para R$ 10.000.",
+  "fundamentos": [
+   "Art. 373, II, CPC",
+   "Súmula 479/STJ",
+   "Razoabilidade do quantum"
+  ],
+  "link": "https://esaj.tjsp.jus.br/cjsg/getArquivo.do?casChecked=true&cdAcordao=19085063&cdForo=0",
+  "origem": "TJSP – e-SAJ (íntegra pública)",
+  "linha": "protetivo"
+ },
+ {
+  "id": "J28",
+  "processo": "0023081-41.2010.8.26.0482",
+  "instancia": "2º grau",
+  "classe": "Apelação Cível",
+  "orgao": "TJSP – Câmara de Direito Privado",
+  "data": null,
+  "tema": null,
+  "tipos_demanda": [
+   "consumidor_negativacao",
+   "consumidor_bancario"
+  ],
+  "resultado": "provido em parte",
+  "tese": "Negativação sem prova da dívida gera indenização, mas o valor excessivo foi reduzido.",
+  "fundamentos": [
+   "Art. 333, II, CPC/73",
+   "Art. 14, CDC"
+  ],
+  "link": "https://esaj.tjsp.jus.br/cjsg/getArquivo.do?cdAcordao=5976320",
+  "origem": "TJSP – e-SAJ (íntegra pública)",
+  "linha": "conciliador"
+ },
+ {
+  "id": "J29",
+  "processo": null,
+  "instancia": "2º grau",
+  "classe": "Apelação Cível",
+  "orgao": "TJSP – Câmara de Direito Privado",
+  "data": null,
+  "tema": null,
+  "tipos_demanda": [
+   "consumidor_negativacao",
+   "consumidor_bancario"
+  ],
+  "resultado": "provido em parte",
+  "tese": "Inscrição anterior não contestada afasta o dano moral (Súmula 385/STJ); resta só o cancelamento da anotação.",
+  "fundamentos": [
+   "Súmula 385/STJ",
+   "Tema 1.076/STJ (honorários)"
+  ],
+  "link": "https://www.legjur.com/jurisprudencia/671.8669.3070.6495/tjsp-direito-do-consumidor-contratos-de-consumo-banc",
+  "origem": "LegJur (ementa pública)",
+  "linha": "rigor_probatorio"
+ },
+ {
+  "id": "J30",
+  "processo": "XXXXXXX-62.2023.8.26.0554",
+  "instancia": "2º grau",
+  "classe": "Apelação Cível",
+  "orgao": "30ª Câmara de Direito Privado",
+  "data": "2024-10-23",
+  "tema": null,
+  "tipos_demanda": [
+   "consumidor_negativacao",
+   "consumidor_bancario"
+  ],
+  "resultado": "desprovido",
+  "tese": "Telefonia que não prova a contratação: débito inexigível e dano moral pela teoria do desvio produtivo.",
+  "fundamentos": [
+   "Ônus da prova do credor",
+   "Teoria do desvio produtivo"
+  ],
+  "link": "https://www.legjur.com/jurisprudencia/137.9693.2149.3710/tjsp-apelacao-consumidor-acao-declaratoria-de-i",
+  "origem": "LegJur (ementa pública)",
+  "linha": "protetivo"
+ },
+ {
+  "id": "J31",
+  "processo": "XXXXXXX-37.2024.8.26.0152",
+  "instancia": "2º grau",
+  "classe": "Apelação Cível",
+  "orgao": "25ª Câmara de Direito Privado",
+  "data": "2025-09-02",
+  "tema": null,
+  "tipos_demanda": [
+   "consumidor_negativacao",
+   "consumidor_bancario"
+  ],
+  "resultado": "parcialmente provido",
+  "tese": "Plataformas como Serasa Limpa Nome em regra não geram dano moral, mas cobranças insistentes sim; indenização reduzida para R$ 5.000.",
+  "fundamentos": [
+   "Responsabilidade objetiva (CDC)",
+   "Proporcionalidade e razoabilidade"
+  ],
+  "link": "https://www.legjur.com/jurisprudencia/158.0403.5199.0489/tjsp-apelacao-civel-direito-civil-e-do-consumidor-",
+  "origem": "LegJur (ementa pública)",
+  "linha": "conciliador"
+ },
+ {
+  "id": "J32",
+  "processo": "1011115-31.2024.8.26.0011",
+  "instancia": "2º grau",
+  "classe": "Apelação Cível",
+  "orgao": "TJSP – Câmara de Direito Privado",
+  "data": null,
+  "tema": null,
+  "tipos_demanda": [
+   "consumidor_produto_defeito"
+  ],
+  "resultado": "desprovido",
+  "tese": "Defeito em geladeira após quase dois anos de uso: restituição mantida, mas sem dano moral por ser aborrecimento cotidiano.",
+  "fundamentos": [
+   "Vício após a garantia",
+   "Dano moral exige ofensa além do aborrecimento"
+  ],
+  "link": "https://esaj.tjsp.jus.br/cjsg/getArquivo.do?casChecked=true&cdAcordao=18746545&cdForo=0",
+  "origem": "TJSP – e-SAJ (íntegra pública)",
+  "linha": "rigor_probatorio"
+ },
+ {
+  "id": "J33",
+  "processo": null,
+  "instancia": "2º grau",
+  "classe": "Apelação Cível",
+  "orgao": "TJSP – Câmara de Direito Privado",
+  "data": null,
+  "tema": null,
+  "tipos_demanda": [
+   "consumidor_produto_defeito"
+  ],
+  "resultado": "provido",
+  "tese": "Fornecedora que cria obstáculos à troca de produto viciado gera dano moral autônomo pela perda de tempo do consumidor (desvio produtivo).",
+  "fundamentos": [
+   "Boa-fé objetiva",
+   "Teoria do desvio produtivo"
+  ],
+  "link": "https://www.legjur.com/jurisprudencia/741.0456.0750.6044/tjsp-direito-do-consumidor-e-responsabilidade-civil-a",
+  "origem": "LegJur (ementa pública)",
+  "linha": "protetivo"
+ }
+]

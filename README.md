@@ -15,7 +15,7 @@ Central de conhecimento para apoiar os estagiários do Departamento Jurídico XI
 ## Rodar localmente
 
 ```bash
-pip install boto3
+pip install boto3 pypdf                        # pypdf é opcional: lê o texto de PDFs enviados
 python -m backend.local_server                 # API em http://localhost:8787/api (modo demonstração, sem IA)
 cd frontend && npm install && npm run dev      # http://localhost:5173
 ```
@@ -38,6 +38,15 @@ Com `IA_PROVIDER=bedrock` o texto dos casos fictícios é enviado ao Amazon Bedr
 python infra/deploy.py      # DynamoDB, IAM, Lambda (IA_PROVIDER=bedrock), S3 e CloudFront
 python -m backend.scripts.rodadas https://<url>/api   # roda as rodadas de demonstração e imprime a tabela de evidências
 ```
+
+## Assistente (aba principal), documentos, juízes e guardrails
+
+- **Assistente** (`/`, `POST /api/chat`): chat em que a IA responde consultando a camada de contexto (orientação vigente, alertas, casos semelhantes) e os documentos enviados. Cada resposta lista as fontes clicáveis; citações fora do contexto recuperado são descartadas. A **Central do DJ** (`/central`) reúne as telas anteriores.
+- **Documentos** (`POST /api/documentos`, até 3 MB): o texto de PDF/TXT é dividido em trechos e vetorizado (embeddings do Bedrock com IA ativa; vetor de termos no modo demonstração). Imagens vão para um bucket (S3 privado e criptografado se `DOCS_BUCKET` estiver definido; pasta `backend/.local_bucket` localmente) e são analisadas à parte por IA de visão. Sem IA ativa, ou com PDF digitalizado, o sistema registra a lacuna em vez de inventar.
+- **Juízes simulados** (`GET /api/juiz/personas`, `POST /api/juiz` com `persona`): quatro perfis **fictícios** (rigor probatório, formalista, conciliador, protetivo), calibrados em 33 julgados públicos do TJSP de locação e consumidor (`data/julgados_calibracao.json`, com link da fonte). Não representam magistrados reais; nomes de juízes e de partes não são guardados. As teses são resumos feitos para o projeto e devem ser conferidas na fonte.
+- **Guardrails** (`backend/app/guardrails.py`): CPF, CNPJ, RG, telefone, e-mail, CEP, endereço, dados bancários, cartão e credenciais são mascarados antes de qualquer chamada ao Bedrock, no texto vetorizado dos documentos e nas respostas do chat e do juiz. Instruções embutidas em documentos ou perguntas são tratadas como dado e sinalizadas. Previsão de resultado na saída recebe aviso. Erros 500 não expõem detalhes internos. Limite: nomes de pessoas não são mascarados (a checagem de conflito de interesses depende deles) e o mascaramento é por padrões, não substitui revisão humana.
+- **MCP** (`python -m backend.mcp_server`, configuração em `.mcp.json`): expõe a camada de contexto a qualquer IA compatível, **somente leitura**, com quatro ferramentas (`consultar_contexto`, `abrir_fonte`, `listar_orientacoes`, `personas_juiz`). Não há ferramenta de escrita, gestão de usuários, relatos ou documentos enviados; toda saída passa pelo mascaramento, campos internos (responsáveis, usuários, vetores, caminhos de bucket) são removidos e a auditoria guarda só metadados.
+- **Evidência**: `python -m backend.scripts.rodadas` roda 8 rodadas (entrada, esperado, observado, fontes): 1 a 4 da triagem, 5 a 7 do assistente com documento e guardrails, 8 do MCP.
 
 ## O que é simulado
 

@@ -62,7 +62,7 @@ def extrair(texto):
         c["reconhece_divida"] = True
     if re.search(r"whatsapp.*acord|acordo informal|combinamos", t):
         c["acordo_informal"] = True
-    m = re.search(r"\b(?:sr|sra|senhor|senhora)\.? ([A-Z][a-zà-ú]+ [A-Z][a-zà-ú]+)", texto)
+    m = re.search(r"\b(?:[Ss]ra?|[Ss]enhora?)\.? ([A-Z][a-zà-ú]+ [A-Z][a-zà-ú]+)", texto)
     if m:
         c["parte_contraria_nome"] = m.group(1)
     c["documentos_mencionados"] = [d for d, rx in DOCS if re.search(rx, t) and not (d == "contrato_locacao" and tipo != "locacao_inadimplencia")]

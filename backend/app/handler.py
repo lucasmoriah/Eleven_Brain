@@ -2,7 +2,7 @@ import base64
 import json
 import traceback
 
-from . import casos, gestao, ia, indicadores, juiz, knowledge, minuta, pipeline, store
+from . import casos, chat, documentos, gestao, ia, indicadores, juiz, knowledge, minuta, pipeline, store
 
 
 def _resp(status, body):
@@ -11,7 +11,7 @@ def _resp(status, body):
 
 
 PERM_POST = {"/triagem": "criar_triagem", "/contexto": "criar_triagem", "/casos": "criar_triagem", "/minuta": "criar_triagem",
-             "/juiz": "criar_triagem", "/orientacoes/publicar": "publicar_orientacao", "/orientacoes/resetar": "publicar_orientacao"}
+             "/juiz": "criar_triagem", "/chat": "criar_triagem", "/documentos": "criar_triagem", "/orientacoes/publicar": "publicar_orientacao", "/orientacoes/resetar": "publicar_orientacao"}
 
 
 def route(method, path, body, query, headers=None):
@@ -63,6 +63,12 @@ def route(method, path, body, query, headers=None):
         return 200, minuta.analisar(body)
     if path == "/juiz" and method == "POST":
         return 200, juiz.conversar(body)
+    if path == "/chat" and method == "POST":
+        return 200, chat.responder(body)
+    if path == "/documentos" and method == "POST":
+        return 200, documentos.enviar(body, uid)
+    if path == "/juiz/personas":
+        return 200, juiz.listar()
     if path == "/indicadores":
         return 200, indicadores.calcular(query)
     if path.startswith("/triagens/") and path.endswith("/aprovar") and method == "POST":
@@ -74,7 +80,9 @@ def route(method, path, body, query, headers=None):
         t = store.get(f"triagem#{path.split('/')[2]}")
         return (200, t) if t else (404, {"erro": "não encontrada"})
     if path == "/fonte":
-        f = pipeline.fonte(query.get("id", ""), query.get("triagem"))
+        fid = query.get("id", "")
+        f = (juiz.fonte_julgado(fid) if fid.startswith("julgado:") else documentos.fonte(fid) if fid.startswith("doc:")
+             else pipeline.fonte(fid, query.get("triagem")))
         return (200, f) if f else (404, {"erro": "fonte não encontrada"})
     if path == "/orientacoes":
         return 200, [o for o in knowledge.orientacoes()]
@@ -106,4 +114,4 @@ def lambda_handler(event, context):
         return _resp(400, {"erro": str(e)})
     except Exception as e:
         traceback.print_exc()
-        return _resp(500, {"erro": str(e)})
+        return _resp(500, {"erro": "Erro interno. Tente de novo ou avise o supervisor."})

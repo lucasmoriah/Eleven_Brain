@@ -13,6 +13,7 @@ import Caso from "./pages/Caso";
 import Indicadores from "./pages/Indicadores";
 import Orientacoes from "./pages/Orientacoes";
 import Gestao from "./pages/Gestao";
+import Chat from "./pages/Chat";
 import Juiz from "./pages/Juiz";
 
 export default function App() {
@@ -23,7 +24,8 @@ export default function App() {
     <FonteProvider>
       <Routes>
         <Route element={<Layout />}>
-          <Route index element={<Inicio />} />
+          <Route index element={<Chat />} />
+          <Route path="central" element={<Inicio />} />
           <Route path="nova" element={<NovaDemanda />} />
           <Route path="triagem/:id" element={<Resultados />} />
           <Route path="triagem/:id/orientacao" element={<Orientacao />} />

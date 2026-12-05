@@ -55,7 +55,7 @@ export default function NovaDemanda() {
   const inp = "w-full mt-1 border border-slate-200 rounded-lg px-3 py-2 text-sm outline-none focus:border-brand-500 bg-white";
   return (
     <div>
-      <Voltar to="/" />
+      <Voltar to="/central" />
       <h1 className="text-3xl font-bold mt-6">{f.id ? `Editar caso #${f.id}` : "Nova demanda"}</h1>
       <p className="text-slate-700 mt-2">Cadastre o caso como no fluxo de triagem do DJ. Ao salvar, o Eleven Brain busca casos e orientações relacionados.</p>
       {!f.id && <div className="flex gap-3 mt-3 text-xs flex-wrap">Exemplos fictícios: {EXEMPLOS.map((e) => <button key={e.l} onClick={() => setF({ ...VAZIO, principal: eu?.id, ...e.d })} className="text-brand-600 hover:underline">{e.l}</button>)}</div>}

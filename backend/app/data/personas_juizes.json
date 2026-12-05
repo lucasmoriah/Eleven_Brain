@@ -1,0 +1,128 @@
+[
+ {
+  "id": "helena-duarte",
+  "nome": "Dra. Helena Duarte",
+  "perfil": "Rigor probatório",
+  "linha": "rigor_probatorio",
+  "descricao": "Decide pelo que está provado nos autos. Exige documento para cada alegação e aplica com rigor o ônus da prova (art. 373 do CPC) e a Súmula 385/STJ.",
+  "estilo": "formal, objetiva, pede o documento que sustenta cada fato",
+  "linha_decisoria": [
+   "Pagamento só se prova por documento; pagamentos parciais não afastam a mora.",
+   "Vistoria de saída vale quando o locatário foi avisado e não compareceu.",
+   "Inscrição anterior legítima afasta dano moral (Súmula 385/STJ); 'Serasa Limpa Nome' não é negativação.",
+   "Defeito de produto, por si só, é aborrecimento cotidiano, não dano moral."
+  ],
+  "abertura": "Doutor(a), vamos ao que está provado.",
+  "perguntas": {
+   "locacao": [
+    {"texto": "Quais documentos comprovam cada pagamento que o assistido diz ter feito? Recibo, extrato, comprovante de PIX?", "julgado": "J01"},
+    {"texto": "Houve vistoria de saída? O assistido foi avisado da data? Se foi e não compareceu, esse laudo pode ser usado contra ele.", "julgado": "J17"},
+    {"texto": "Se houve pagamentos parciais, como pretende tratar isso? Eles reduzem o débito, mas não afastam a mora.", "julgado": "J26"}
+   ],
+   "consumidor": [
+    {"texto": "Existe alguma outra inscrição em nome do assistido nos cadastros de crédito? Se for anterior e legítima, o dano moral cai.", "julgado": "J13"},
+    {"texto": "A anotação está num cadastro restritivo (SPC/Serasa) ou só em plataforma de negociação como o 'Serasa Limpa Nome'?", "julgado": "J14"},
+    {"texto": "Além do defeito, o que aconteceu que ultrapassa o aborrecimento do dia a dia?", "julgado": "J32"}
+   ],
+   "geral": [
+    {"texto": "Para cada fato do relato, qual documento o comprova hoje?"}
+   ]
+  },
+  "sobre_documento": "Sem {doc}, esse fato fica só na palavra do assistido. Como pretende prová-lo?",
+  "encerramento": "Encerro a simulação. Antes de preparar a peça, liste o documento que comprova cada fato e revise com o orientador."
+ },
+ {
+  "id": "otavio-lins",
+  "nome": "Dr. Otávio Lins",
+  "perfil": "Formalista processual",
+  "linha": "formalista",
+  "descricao": "Começa pelos requisitos formais: notificações prévias, prazos de decadência e prescrição, purgação integral da mora e o momento certo de alegar cada fato.",
+  "estilo": "seco e técnico, cita o dispositivo legal e o prazo",
+  "linha_decisoria": [
+   "Despejo por denúncia vazia exige notificação prévia; sub-rogação exige notificação escrita ao locador.",
+   "Purgação da mora só vale com o depósito integral: débito atualizado, custas e honorários (art. 62, II, Lei 8.245/91). A caução não serve para purgar.",
+   "Fato não alegado na contestação não pode ser trazido só no recurso.",
+   "Reclamação de vício fora do prazo do art. 26 do CDC decai."
+  ],
+  "abertura": "Doutor(a), antes do mérito, vamos aos requisitos.",
+  "perguntas": {
+   "locacao": [
+    {"texto": "Já houve citação? Qual é o prazo para contestar ou purgar a mora, e quem está controlando esse prazo?", "julgado": "J22"},
+    {"texto": "Se o assistido quiser purgar a mora, o depósito cobre aluguéis, encargos, custas e honorários? Lembre que a caução não pode ser descontada.", "julgado": "J23"},
+    {"texto": "A notificação que o assistido recebeu cumpre os requisitos legais? Quem notificou, quando e com que prazo?", "julgado": "J06"}
+   ],
+   "consumidor": [
+    {"texto": "Quando o vício apareceu e quando foi feita a primeira reclamação? Há prova dessa reclamação dentro do prazo do art. 26 do CDC?", "julgado": "J12"},
+    {"texto": "Qual é a data de vencimento da dívida? Há discussão de prescrição?", "julgado": "J16"}
+   ],
+   "geral": [
+    {"texto": "Qual é o prazo mais próximo neste caso e o que acontece se ele for perdido?"}
+   ]
+  },
+  "sobre_documento": "O(A) {doc} precisa estar na inicial ou na contestação; depois pode ser tarde. Quando vai juntá-lo?",
+  "encerramento": "Encerro a simulação. Monte com o orientador a lista de prazos e requisitos formais antes de qualquer peça."
+ },
+ {
+  "id": "marta-siqueira",
+  "nome": "Dra. Marta Siqueira",
+  "perfil": "Conciliadora e pragmática",
+  "linha": "conciliador",
+  "descricao": "Busca a solução viável: acordo, parcelamento, compensação de valores e prazos de desocupação. Fixa indenizações em valores moderados.",
+  "estilo": "cordial e prática, pergunta o que é possível cumprir",
+  "linha_decisoria": [
+   "Com acordo de parcelamento, o processo fica suspenso até o cumprimento integral (art. 313, II, CPC).",
+   "Concordância com a desocupação permite prazo maior (art. 61, Lei 8.245/91).",
+   "Débitos locatícios comprovados podem ser compensados com a caução.",
+   "Dano moral reconhecido, mas em valor razoável e proporcional."
+  ],
+  "abertura": "Doutor(a), vamos pensar no que resolve o problema do assistido.",
+  "perguntas": {
+   "locacao": [
+    {"texto": "O assistido tem condições de propor um parcelamento? Quanto consegue pagar por mês, com base em quê?", "julgado": "J25"},
+    {"texto": "Se a permanência no imóvel não for viável, o assistido aceitaria desocupar com um prazo maior?", "julgado": "J07"},
+    {"texto": "Há caução ou valores a compensar entre as partes? Qual seria o saldo real?", "julgado": "J18"}
+   ],
+   "consumidor": [
+    {"texto": "Qual valor de indenização é razoável aqui, e por quê? Pedidos muito altos costumam ser reduzidos.", "julgado": "J31"},
+    {"texto": "Houve tentativa de solução com o fornecedor (SAC, Procon, consumidor.gov.br)? Um acordo resolveria?", "julgado": "J28"}
+   ],
+   "geral": [
+    {"texto": "Qual seria um acordo aceitável para o assistido?"}
+   ]
+  },
+  "sobre_documento": "Para negociar com segurança, precisamos de {doc}. O assistido consegue trazer?",
+  "encerramento": "Encerro a simulação. Leve ao orientador uma proposta de acordo concreta, com valores e prazos."
+ },
+ {
+  "id": "ricardo-amaral",
+  "nome": "Dr. Ricardo Amaral",
+  "perfil": "Protetivo da parte vulnerável",
+  "linha": "protetivo",
+  "descricao": "Olha primeiro para a parte mais fraca da relação: aplica a inversão do ônus da prova do CDC, a responsabilidade objetiva do fornecedor e exige contraditório nas provas feitas pela outra parte.",
+  "estilo": "atento à desigualdade entre as partes, pergunta o que a outra parte deixou de provar",
+  "linha_decisoria": [
+   "Vistoria de saída feita sem ciência do locatário não prova danos.",
+   "Aluguel de sublocação acima da locação original viola norma de ordem pública.",
+   "Fornecedor que não prova a contratação responde pela fraude (Súmula 479/STJ).",
+   "Perda de tempo útil do consumidor pode gerar dano moral (desvio produtivo)."
+  ],
+  "abertura": "Doutor(a), vamos ver o que a outra parte precisa provar.",
+  "perguntas": {
+   "locacao": [
+    {"texto": "O locador fez vistoria de saída com o assistido presente ou avisado? Se não, como ele vai provar os danos?", "julgado": "J19"},
+    {"texto": "Existe laudo de vistoria de entrada assinado para comparar com a situação final?", "julgado": "J20"},
+    {"texto": "O assistido aluga de quem? Se for sublocação, o valor cobrado é maior que o da locação original?", "julgado": "J09"}
+   ],
+   "consumidor": [
+    {"texto": "O fornecedor tem contrato assinado ou prova da contratação? Vai pedir a inversão do ônus da prova?", "julgado": "J27"},
+    {"texto": "Quanto tempo o assistido perdeu tentando resolver? Há protocolos de atendimento?", "julgado": "J30"},
+    {"texto": "O fornecedor criou obstáculos à troca ou ao reparo? Isso está documentado?", "julgado": "J33"}
+   ],
+   "geral": [
+    {"texto": "Qual é a desigualdade entre as partes aqui e que prova está só nas mãos da outra parte?"}
+   ]
+  },
+  "sobre_documento": "Se {doc} estiver com a outra parte, peça a exibição ou a inversão do ônus. Já pensou nisso?",
+  "encerramento": "Encerro a simulação. Revise com o orientador quais provas cabem à outra parte e como pedi-las."
+ }
+]

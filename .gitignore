@@ -6,3 +6,4 @@ frontend/dist/
 infra/build/
 infra/outputs.json
 backend/raw_tjsp.json
+backend/.local_bucket/

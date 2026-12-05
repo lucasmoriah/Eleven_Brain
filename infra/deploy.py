@@ -18,6 +18,7 @@ s = boto3.Session(region_name=REGION)
 acct = s.client("sts").get_caller_identity()["Account"]
 iam, lam, ddb, s3, cf = (s.client(x) for x in ("iam", "lambda", "dynamodb", "s3", "cloudfront"))
 BUCKET = f"{NAME}-site-{acct}"
+DOCS_BUCKET = f"{NAME}-docs-{acct}"
 ROLE = "ElevenBrainLambdaRole"
 
 
@@ -43,6 +44,7 @@ def role():
         {"Effect": "Allow", "Action": ["bedrock:InvokeModel", "bedrock:Converse"], "Resource": "*"},
         {"Effect": "Allow", "Action": ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:DeleteItem", "dynamodb:Scan"],
          "Resource": f"arn:aws:dynamodb:{REGION}:{acct}:table/{NAME}"},
+        {"Effect": "Allow", "Action": ["s3:PutObject"], "Resource": f"arn:aws:s3:::{DOCS_BUCKET}/*"},
         {"Effect": "Allow", "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"], "Resource": "*"}]}))
     print("role ok")
     return arn
@@ -67,7 +69,13 @@ def function(role_arn):
     except lam.exceptions.ResourceNotFoundException:
         atual = {}
     import secrets
-    env = {"Variables": {"TABLE_NAME": NAME, "IA_PROVIDER": os.environ.get("IA_PROVIDER", "bedrock"),
+    try:
+        s3.head_bucket(Bucket=DOCS_BUCKET)
+    except Exception:
+        s3.create_bucket(Bucket=DOCS_BUCKET)
+    s3.put_public_access_block(Bucket=DOCS_BUCKET, PublicAccessBlockConfiguration={
+        "BlockPublicAcls": True, "IgnorePublicAcls": True, "BlockPublicPolicy": True, "RestrictPublicBuckets": True})
+    env = {"Variables": {"TABLE_NAME": NAME, "DOCS_BUCKET": DOCS_BUCKET, "IA_PROVIDER": os.environ.get("IA_PROVIDER", "bedrock"),
                          "AUTH_SECRET": atual.get("AUTH_SECRET") or secrets.token_hex(32)}}
     try:
         lam.get_function(FunctionName=NAME)

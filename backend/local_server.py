@@ -18,7 +18,7 @@ class H(BaseHTTPRequestHandler):
         except (ValueError, KeyError) as e:
             status, out = 400, {"erro": str(e)}
         except Exception as e:
-            status, out = 500, {"erro": str(e)}
+            status, out = 500, {"erro": "Erro interno. Tente de novo ou avise o supervisor."}
         data = json.dumps(out, ensure_ascii=False, default=str).encode()
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
