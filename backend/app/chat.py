@@ -35,6 +35,7 @@ def _relato(perguntas, docs=()):
 
 PEDE_DOCUMENTO = re.compile(r"(?i)\b(documento|anexo|anexei|arquivo|enviei|pdf|imagem|foto)\b")
 DUVIDA = re.compile(r"(?i)^(ou|certo|correto|n[eé]|n[aã]o [eé]|[eé] isso|ser[aá]|verdade|confere|mesmo)\b")
+CONDUTA = re.compile(r"(?i)\b(devo|deve|devemos|posso|pode|podemos|preciso|precisa|tenho que|tem que|o que|como|qual|quais|quando|quanto|onde|quem|vale|d[aá] para|[eé] melhor|melhor)\b")
 CONDICIONAL = re.compile(r"(?i)^(e\s+)?(se|caso|quando|supondo|imagine|digamos)\b")
 
 
@@ -45,8 +46,8 @@ def _afirmado(frase):
     if not frase.endswith("?"):
         return frase
     *oracoes, pergunta = [o.strip() for o in re.split(r"[,;:]\s+", frase)]
-    # "citada, notificada ou só avisada?" põe o fato em dúvida; "devo contestar ou pagar?" pergunta o que fazer e mantém o fato
-    if DUVIDA.match(pergunta) or re.search(r"(?i)\bou (s[oó]|apenas|somente)\b", pergunta):
+    # "citada, notificada ou intimada?" põe o fato em dúvida; "devo contestar ou pagar?" pergunta o que fazer e mantém o fato
+    if DUVIDA.match(pergunta) or (re.search(r"(?i)\bou\b", pergunta) and not CONDUTA.search(pergunta)):
         return ""
     return ". ".join(o for o in oracoes if o and not CONDICIONAL.match(o))
 
