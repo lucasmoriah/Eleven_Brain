@@ -87,6 +87,7 @@ def salvar(body, usuario):
             caso["embedding"] = [round(x, 5) for x in bedrock.embed([pipeline.texto_caso(caso)], "search_document")[0]]
         except Exception:
             caso.pop("embedding", None)
+        caso["embedding_modelo"] = bedrock.MODEL_EMBED
     return knowledge.salvar_caso(caso)
 
 

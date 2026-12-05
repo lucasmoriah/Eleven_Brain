@@ -49,7 +49,9 @@ export function FonteProvider({ children }: { children: ReactNode }) {
                     <ul className="text-[11px] text-slate-600 space-y-1">{data.relacoes.map((r: any, i: number) => <li key={i}><code>{r.de}</code> <b>{r.relacao}</b> <code>{r.para}</code></li>)}</ul></div>
                 )}
                 {data.caso_id && <button onClick={() => { setData(null); nav(`/casos/${data.caso_id}`); }} className="btn mt-5 text-xs">Abrir registro do caso</button>}
-                {data.link && <a href={data.link} target="_blank" rel="noreferrer" className="btn mt-5 text-xs">Abrir no TJSP (consulta pública)</a>}
+                {data.link && <a href={data.link} target="_blank" rel="noreferrer" className="btn mt-5 text-xs">{data.link_rotulo || "Abrir no TJSP (consulta pública)"}</a>}
+                {data.enviado && <div className="mt-4 text-[11px] text-sky-800 bg-sky-50 rounded-md px-3 py-2">Trecho de documento enviado nesta conversa. Dados pessoais foram ocultados antes da análise.</div>}
+                {data.calibracao && <div className="mt-4 text-[11px] text-sky-800 bg-sky-50 rounded-md px-3 py-2">Julgado público do TJSP usado só para calibrar o perfil de um juiz fictício. Partes e magistrados não são identificados; o resumo é do Eleven Brain.</div>}
                 {data.anonimizado && <div className="mt-4 text-[11px] text-sky-800 bg-sky-50 rounded-md px-3 py-2">Sentença pública do TJSP em que o DJ XI de Agosto atuou. Resumo estruturado por IA com nomes das partes anonimizados.</div>}
                 {data.simulado && <div className="mt-6 text-[11px] text-amber-700 bg-amber-50 rounded-md px-3 py-2">Registro fictício criado para a demonstração (BLIS II).</div>}
               </>

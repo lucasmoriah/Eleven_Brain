@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "eleven-brain": {
+      "command": "python",
+      "args": ["-m", "backend.mcp_server"],
+      "env": { "IA_PROVIDER": "demo" }
+    }
+  }
+}

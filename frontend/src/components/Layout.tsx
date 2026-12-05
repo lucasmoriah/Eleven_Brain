@@ -1,9 +1,10 @@
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { Home, Clock, History, BarChart3, BookOpen, Settings, Scale, LogOut } from "lucide-react";
+import { Bot, Home, Clock, History, BarChart3, BookOpen, Settings, Scale, LogOut } from "lucide-react";
 import { useAuth } from "../auth";
 
 const items = [
-  { to: "/", label: "Início", icon: Home, match: (p: string) => p === "/" },
+  { to: "/", label: "Assistente", icon: Bot, match: (p: string) => p === "/" },
+  { to: "/central", label: "Central do DJ", icon: Home, match: (p: string) => p.startsWith("/central") },
   { to: "/nova", label: "Nova demanda", icon: Clock, match: (p: string) => p.startsWith("/nova") || p.startsWith("/triagem") },
   { to: "/historico", label: "Histórico", icon: History, match: (p: string) => p.startsWith("/historico") || p.startsWith("/casos") },
   { to: "/indicadores", label: "Indicadores", icon: BarChart3, match: (p: string) => p.startsWith("/indicadores") },

@@ -6,6 +6,7 @@ import mimetypes
 import os
 import subprocess
 import sys
+import tempfile
 import time
 import zipfile
 
@@ -18,6 +19,7 @@ s = boto3.Session(region_name=REGION)
 acct = s.client("sts").get_caller_identity()["Account"]
 iam, lam, ddb, s3, cf = (s.client(x) for x in ("iam", "lambda", "dynamodb", "s3", "cloudfront"))
 BUCKET = f"{NAME}-site-{acct}"
+DOCS_BUCKET = f"{NAME}-docs-{acct}"
 ROLE = "ElevenBrainLambdaRole"
 
 
@@ -43,6 +45,7 @@ def role():
         {"Effect": "Allow", "Action": ["bedrock:InvokeModel", "bedrock:Converse"], "Resource": "*"},
         {"Effect": "Allow", "Action": ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:DeleteItem", "dynamodb:Scan"],
          "Resource": f"arn:aws:dynamodb:{REGION}:{acct}:table/{NAME}"},
+        {"Effect": "Allow", "Action": ["s3:PutObject"], "Resource": f"arn:aws:s3:::{DOCS_BUCKET}/*"},
         {"Effect": "Allow", "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"], "Resource": "*"}]}))
     print("role ok")
     return arn
@@ -57,6 +60,14 @@ def package():
                 if f.endswith((".py", ".json")) and "__pycache__" not in d:
                     p = os.path.join(d, f)
                     z.write(p, os.path.relpath(p, ROOT))
+        # pypdf (Python puro) vai no pacote para ler o texto dos PDFs enviados.
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-deps", "--target", tmp, "pypdf"], check=True)
+            for d, _, files in os.walk(tmp):
+                for f in files:
+                    if "__pycache__" not in d and ".dist-info" not in d:
+                        p = os.path.join(d, f)
+                        z.write(p, os.path.relpath(p, tmp))
     return buf.getvalue()
 
 
@@ -67,8 +78,17 @@ def function(role_arn):
     except lam.exceptions.ResourceNotFoundException:
         atual = {}
     import secrets
-    env = {"Variables": {"TABLE_NAME": NAME, "IA_PROVIDER": os.environ.get("IA_PROVIDER", "bedrock"),
+    try:
+        s3.head_bucket(Bucket=DOCS_BUCKET)
+    except Exception:
+        s3.create_bucket(Bucket=DOCS_BUCKET)
+    s3.put_public_access_block(Bucket=DOCS_BUCKET, PublicAccessBlockConfiguration={
+        "BlockPublicAcls": True, "IgnorePublicAcls": True, "BlockPublicPolicy": True, "RestrictPublicBuckets": True})
+    env = {"Variables": {"TABLE_NAME": NAME, "DOCS_BUCKET": DOCS_BUCKET, "IA_PROVIDER": os.environ.get("IA_PROVIDER", "bedrock"),
                          "AUTH_SECRET": atual.get("AUTH_SECRET") or secrets.token_hex(32)}}
+    for k in ("MODEL_EMBED", "MODEL_EXTRACAO", "MODEL_REDACAO", "ANALISE_IMAGENS"):  # opcionais, repassados se definidos no deploy
+        if os.environ.get(k):
+            env["Variables"][k] = os.environ[k]
     try:
         lam.get_function(FunctionName=NAME)
         lam.update_function_code(FunctionName=NAME, ZipFile=code)

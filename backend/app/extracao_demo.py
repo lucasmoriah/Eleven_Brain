@@ -13,7 +13,7 @@ TIPOS = [
     ("consumidor_bancario", r"tarifa|desconto.*conta|pacote de servic"),
     ("locacao_inadimplencia", r"aluguel|inquilin|locador|locatari|despejo"),
     ("alimentos", r"pensao|alimentos"),
-    ("guarda", r"guarda"),
+    ("guarda", r"\b(a|de|da|pela|sobre) guarda\b(?! (municipal|civil|patrimonial|noturna|portuaria|d[oae]s? (contrato|documento|recibo|comprovante|chave)))|guarda (compartilhada|unilateral)|guarda.{0,40}(filh|crianca|menor|net[oa])|(filh|crianca|menor|net[oa]).{0,40}guarda"),
     ("vinculo_empregaticio", r"sem carteira|sem registro|vinculo"),
     ("verbas_rescisorias", r"rescis|demitid|dispensad|verbas"),
     ("previdenciario", r"inss|beneficio|aposentadoria"),
@@ -62,7 +62,7 @@ def extrair(texto):
         c["reconhece_divida"] = True
     if re.search(r"whatsapp.*acord|acordo informal|combinamos", t):
         c["acordo_informal"] = True
-    m = re.search(r"\b(?:sr|sra|senhor|senhora)\.? ([A-Z][a-zà-ú]+ [A-Z][a-zà-ú]+)", texto)
+    m = re.search(r"\b(?:[Ss]ra?|[Ss]enhora?)\.? ([A-Z][a-zà-ú]+ [A-Z][a-zà-ú]+)", texto)
     if m:
         c["parte_contraria_nome"] = m.group(1)
     c["documentos_mencionados"] = [d for d, rx in DOCS if re.search(rx, t) and not (d == "contrato_locacao" and tipo != "locacao_inadimplencia")]
