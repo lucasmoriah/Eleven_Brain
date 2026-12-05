@@ -13,7 +13,7 @@ TIPOS = [
     ("consumidor_bancario", r"tarifa|desconto.*conta|pacote de servic"),
     ("locacao_inadimplencia", r"aluguel|inquilin|locador|locatari|despejo"),
     ("alimentos", r"pensao|alimentos"),
-    ("guarda", r"guarda"),
+    ("guarda", r"guarda (compartilhada|unilateral)|guarda.{0,40}(filh|crianca|menor|net[oa])|(filh|crianca|menor|net[oa]).{0,40}guarda"),
     ("vinculo_empregaticio", r"sem carteira|sem registro|vinculo"),
     ("verbas_rescisorias", r"rescis|demitid|dispensad|verbas"),
     ("previdenciario", r"inss|beneficio|aposentadoria"),
