@@ -4,13 +4,14 @@ import re
 
 PADROES = [
     ("email", re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")),
+    # Dados bancários vêm antes de CPF/CNPJ: senão um trecho de 11 ou 14 dígitos da conta seria trocado e o resto sobraria.
+    ("conta_bancaria", re.compile(r"(?i)\b(?:ag[êe]ncia|conta(?: corrente| poupança)?|c/c|chave pix)\b\s*(?:n[ºo°.]*\s*)?:?\s*[\d.-]{4,}")),
     ("cnpj", re.compile(r"\b\d{2}\.?\d{3}\.?\d{3}/\d{4}-?\d{2}\b|(?<!\d)\d{14}(?!\d)")),
     ("cpf", re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b|(?<!\d)\d{11}(?!\d)|(?<!\d)\d{9}-\d{2}(?!\d)")),
     ("cartao", re.compile(r"\b(?:\d{4}[ .-]){3}\d{4}\b")),
     ("rg", re.compile(r"(?i)\brg\b\D{0,12}\d{1,2}\.?\d{3}\.?\d{3}-?[\dxX]\b")),
     ("telefone", re.compile(r"(?<![\d.-])(?:\+?55[ -]?)?\(?\d{2}\)?[ -]?9?\d{4}[ -]\d{4}(?!\d)|(?<![\d.-])\(?\d{2}\)?[ -]?9\d{8}(?!\d)")),
     ("cep", re.compile(r"(?<![\d.-])\d{5}-\d{3}(?!\d)")),
-    ("conta_bancaria", re.compile(r"(?i)\b(?:ag[êe]ncia|conta(?: corrente| poupança)?|c/c|chave pix)\b\s*(?:n[ºo°.]*\s*)?:?\s*[\d.-]{4,}")),
     ("endereco", re.compile(r"(?i)\b(?:rua|avenida|av\.|alameda|travessa|rodovia|praça)\s+[^,\n]{2,60},?\s*(?:n[ºo°.]*\s*)?\d{1,5}\b")),
     ("credencial", re.compile(r"\b(?:ghp_|gho_|github_pat_|sk-|AKIA|ASIA)[A-Za-z0-9_]{12,}\b|(?i:\b(?:senha|password|token)\b\s*[:=]\s*\S+)")),
 ]
