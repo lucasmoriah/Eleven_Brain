@@ -6,6 +6,7 @@ import mimetypes
 import os
 import subprocess
 import sys
+import tempfile
 import time
 import zipfile
 
@@ -59,6 +60,14 @@ def package():
                 if f.endswith((".py", ".json")) and "__pycache__" not in d:
                     p = os.path.join(d, f)
                     z.write(p, os.path.relpath(p, ROOT))
+        # pypdf (Python puro) vai no pacote para ler o texto dos PDFs enviados.
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-deps", "--target", tmp, "pypdf"], check=True)
+            for d, _, files in os.walk(tmp):
+                for f in files:
+                    if "__pycache__" not in d and ".dist-info" not in d:
+                        p = os.path.join(d, f)
+                        z.write(p, os.path.relpath(p, tmp))
     return buf.getvalue()
 
 
