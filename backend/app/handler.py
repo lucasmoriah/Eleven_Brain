@@ -64,7 +64,7 @@ def route(method, path, body, query, headers=None):
     if path == "/juiz" and method == "POST":
         return 200, juiz.conversar(body)
     if path == "/chat" and method == "POST":
-        return 200, chat.responder(body)
+        return 200, chat.responder(body, uid)
     if path == "/documentos" and method == "POST":
         return 200, documentos.enviar(body, uid)
     if path == "/juiz/personas":
@@ -81,7 +81,7 @@ def route(method, path, body, query, headers=None):
         return (200, t) if t else (404, {"erro": "não encontrada"})
     if path == "/fonte":
         fid = query.get("id", "")
-        f = (juiz.fonte_julgado(fid) if fid.startswith("julgado:") else documentos.fonte(fid) if fid.startswith("doc:")
+        f = (juiz.fonte_julgado(fid) if fid.startswith("julgado:") else documentos.fonte(fid, uid) if fid.startswith("doc:")
              else pipeline.fonte(fid, query.get("triagem")))
         return (200, f) if f else (404, {"erro": "fonte não encontrada"})
     if path == "/orientacoes":

@@ -33,16 +33,16 @@ def _demo(ctx, trechos, lacunas):
     return "\n".join(linhas)
 
 
-def responder(body):
+def responder(body, usuario=None):
     msgs = [m for m in body.get("mensagens", []) if m.get("role") in ("user", "assistant") and m.get("content")][-12:]
     perguntas = [m["content"] for m in msgs if m["role"] == "user"]
     if not perguntas:
         raise ValueError("escreva uma pergunta")
     ids = [d for d in body.get("documentos", []) if isinstance(d, str)][:8]
-    texto_docs = documentos.texto_completo(ids)
+    texto_docs = documentos.texto_completo(ids, usuario)
     relato = "\n".join(perguntas) + (f"\nDocumentos enviados: {texto_docs[:3000]}" if texto_docs else "")
     ctx = pipeline.contexto({"relato": relato, "area": body.get("area")})
-    trechos, lacunas = documentos.buscar(perguntas[-1], ids)
+    trechos, lacunas = documentos.buscar(perguntas[-1], ids, usuario)
     permitidas = sorted(ctx["fontes"]) + [t["fonte"] for t in trechos]
     if ia.ativo():
         pacote = {"orientacao": ctx["orientacao"], "checklist": ctx["checklist"], "perguntas_pendentes": ctx["perguntas"], "alertas": ctx["gatilhos"],

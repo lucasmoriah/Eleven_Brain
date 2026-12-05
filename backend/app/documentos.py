@@ -149,17 +149,19 @@ def resumo(doc):
             "n_trechos": len(doc["trechos"]), "previa": (doc["trechos"][0]["texto"][:240] if doc["trechos"] else None)}
 
 
-def obter(did):
-    return store.get(f"doc#{did}")
+def obter(did, usuario=None):
+    """Só quem enviou o documento pode consultá-lo."""
+    d = store.get(f"doc#{did}")
+    return d if d and d.get("enviado_por") == usuario else None
 
 
-def texto_completo(ids):
-    return "\n".join(t["texto"] for d in filter(None, map(obter, ids)) for t in d["trechos"])
+def texto_completo(ids, usuario=None):
+    return "\n".join(t["texto"] for d in (obter(i, usuario) for i in ids) if d for t in d["trechos"])
 
 
-def buscar(pergunta, ids, k=3, minimo=0.08):
+def buscar(pergunta, ids, usuario=None, k=3, minimo=0.08):
     """Trechos dos documentos enviados mais próximos da pergunta."""
-    docs = [d for d in map(obter, ids) if d]
+    docs = [d for d in (obter(i, usuario) for i in ids) if d]
     achados = []
     for modo in {d["vetorizacao"] for d in docs if d["vetorizacao"]}:
         q = vetorizar([pergunta], "search_query")
@@ -173,9 +175,9 @@ def buscar(pergunta, ids, k=3, minimo=0.08):
     return achados, [f"{d['nome']}: {l}" for d in docs for l in d["lacunas"]]
 
 
-def fonte(fid):
+def fonte(fid, usuario=None):
     did, _, n = fid.split(":", 1)[1].partition("#")
-    d = obter(did)
+    d = obter(did, usuario)
     if not d:
         return None
     t = next((x for x in d["trechos"] if str(x["n"]) == n), None)
