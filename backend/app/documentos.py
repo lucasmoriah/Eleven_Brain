@@ -15,6 +15,7 @@ LOCAL_BUCKET = os.path.join(os.path.dirname(__file__), "..", ".local_bucket")
 IMAGENS = {"png": "png", "jpg": "jpeg", "jpeg": "jpeg", "webp": "webp", "gif": "gif"}
 MAX_BYTES = 3 * 1024 * 1024
 MAX_TRECHOS = 60
+BLOCO = 8  # trechos por item gravado: mantém cada item bem abaixo do limite de 400 KB do DynamoDB
 PROMPT_IMAGEM = ("Descreva em português, de forma objetiva, o que este documento ou imagem mostra para uma triagem jurídica: tipo de documento, "
                  "datas, valores e partes visíveis. Transcreva o texto legível. Não invente o que não estiver visível; diga o que está ilegível.")
 
@@ -152,7 +153,10 @@ def enviar(body, usuario=None):
         doc["vetorizacao"], vetores = vetorizar(partes)
         doc["trechos"] = [{"n": i + 1, "texto": p, "vetor": v, "origem": "análise da imagem" if doc["tipo"] == "imagem" else "texto"}
                           for i, (p, v) in enumerate(zip(partes, vetores))]
-    store.put(f"doc#{did}", doc)
+    # Os trechos (com vetores) são gravados em blocos separados do registro do documento.
+    for b in range(0, len(doc["trechos"]), BLOCO):
+        store.put(f"doctrechos#{did}#{b // BLOCO}", doc["trechos"][b:b + BLOCO])
+    store.put(f"doc#{did}", {**doc, "trechos": [], "blocos": -(-len(doc["trechos"]) // BLOCO)})
     return resumo(doc)
 
 
@@ -164,7 +168,11 @@ def resumo(doc):
 def obter(did, usuario=None):
     """Só quem enviou o documento pode consultá-lo."""
     d = store.get(f"doc#{did}")
-    return d if d and d.get("enviado_por") == usuario else None
+    if not d or d.get("enviado_por") != usuario:
+        return None
+    for b in range(d.get("blocos", 0)):
+        d["trechos"] += store.get(f"doctrechos#{did}#{b}") or []
+    return d
 
 
 def texto_completo(ids, usuario=None):
