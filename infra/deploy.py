@@ -86,6 +86,9 @@ def function(role_arn):
         "BlockPublicAcls": True, "IgnorePublicAcls": True, "BlockPublicPolicy": True, "RestrictPublicBuckets": True})
     env = {"Variables": {"TABLE_NAME": NAME, "DOCS_BUCKET": DOCS_BUCKET, "IA_PROVIDER": os.environ.get("IA_PROVIDER", "bedrock"),
                          "AUTH_SECRET": atual.get("AUTH_SECRET") or secrets.token_hex(32)}}
+    for k in ("MODEL_EMBED", "MODEL_EXTRACAO", "MODEL_REDACAO", "ANALISE_IMAGENS"):  # opcionais, repassados se definidos no deploy
+        if os.environ.get(k):
+            env["Variables"][k] = os.environ[k]
     try:
         lam.get_function(FunctionName=NAME)
         lam.update_function_code(FunctionName=NAME, ZipFile=code)

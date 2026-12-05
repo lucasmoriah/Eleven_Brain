@@ -41,6 +41,9 @@ def tool_call(model_id, system, user_text, tool_name, schema, max_tokens=1500):
 
 
 def embed(texts, input_type):
+    if MODEL_EMBED.startswith("amazon.titan-embed"):  # alternativa quando a conta não tem acesso ao Cohere
+        return [json.loads(client().invoke_model(modelId=MODEL_EMBED, body=json.dumps({"inputText": guardrails.mascarar(t)}))["body"].read())["embedding"]
+                for t in texts]
     body = json.dumps({"texts": [guardrails.mascarar(t) for t in texts], "input_type": input_type, "truncate": "END"})
     resp = client().invoke_model(modelId=MODEL_EMBED, body=body)
     return json.loads(resp["body"].read())["embeddings"]
