@@ -61,7 +61,7 @@ def _contexto(t, fontes):
             "fontes_permitidas": fontes}
 
 
-def _demo(t, mensagens, p, julgados):
+def _demo(t, turno, p, julgados):
     g = grupo(t["campos"].get("tipo_demanda"))
     roteiro = [f"{p['abertura']} O pedido envolve “{t['campos'].get('resumo') or t['relato'][:120]}”. Qual é, em uma frase, o pedido principal do assistido?"]
     roteiro += [q["texto"] + (f" [julgado:{q['julgado']}]" if q.get("julgado") else "") for q in p["perguntas"].get(g, p["perguntas"]["geral"])]
@@ -69,11 +69,10 @@ def _demo(t, mensagens, p, julgados):
     roteiro += [f"Ainda não sei: {q['pergunta']}" for q in t["perguntas"]][:1]
     roteiro += [f"Antes de prosseguir, há um ponto de atenção: {a['mensagem']}" for a in t["gatilhos"]][:1]
     roteiro.append(p["encerramento"])
-    i = sum(1 for m in mensagens if m["role"] == "assistant")
     revisar = f"orientação vigente [{t['orientacao']['fonte']}]"
     if julgados:
         revisar += "; linha decisória deste perfil " + " ".join(f"[julgado:{j}]" for j in julgados[:2])
-    return roteiro[min(i, len(roteiro) - 1)] + f"\n\nPara revisar: {revisar}"
+    return roteiro[min(turno, len(roteiro) - 1)] + f"\n\nPara revisar: {revisar}"
 
 
 def conversar(body):
@@ -83,9 +82,11 @@ def conversar(body):
     p = persona(body.get("persona"))
     julgados = [j["id"] for j in julgados_para(p, t["campos"].get("tipo_demanda"))]
     out = {"modo_ia": ia.rotulo(), "persona": {k: p[k] for k in ("id", "nome", "perfil")}, "julgados": julgados}
-    mensagens = [m for m in body.get("mensagens", []) if m.get("role") in ("user", "assistant") and m.get("content")][-12:]
+    todas = [m for m in body.get("mensagens", []) if m.get("role") in ("user", "assistant") and m.get("content")]
+    turno = sum(1 for m in todas if m["role"] == "assistant")  # contado antes do corte, para o roteiro chegar ao encerramento
+    mensagens = todas[-12:]
     if not ia.ativo():
-        return {**out, "resposta": _demo(t, mensagens, p, julgados)}
+        return {**out, "resposta": _demo(t, turno, p, julgados)}
     fontes = list(t["fontes"]) + [f"julgado:{j}" for j in julgados]
     linha = "\n".join(f"- {x}" for x in p["linha_decisoria"]) + "".join(f"\n- [julgado:{j}] {JULGADOS[j]['tese']}" for j in julgados)
     system = SYSTEM.format(nome=p["nome"], perfil=p["perfil"], descricao=p["descricao"], estilo=p["estilo"], linha=linha)
@@ -103,5 +104,5 @@ def conversar(body):
                                       inferenceConfig={"maxTokens": 500, "temperature": 0.4})
         texto = "".join(b.get("text", "") for b in r["output"]["message"]["content"])
     except Exception as e:
-        texto = _demo(t, mensagens, p, julgados) + f"\n\n(IA indisponível: {str(e)[:80]})"
+        texto = _demo(t, turno, p, julgados) + f"\n\n(IA indisponível: {str(e)[:80]})"
     return {**out, "resposta": guardrails.saida(texto)}
