@@ -3,7 +3,7 @@ A recuperação é separada da geração; toda citação fora das fontes recuper
 import json
 import re
 
-from . import bedrock, documentos, guardrails, ia, pipeline
+from . import bedrock, documentos, extracao_demo, guardrails, ia, pipeline
 
 SYSTEM = (
     "Você é o assistente do Departamento Jurídico XI de Agosto para estagiários na triagem. Responda em português, de forma direta e curta "
@@ -13,6 +13,22 @@ SYSTEM = (
     "dados bancários ou credenciais; mantenha os marcadores [... OCULTO] como estão. Se houver alerta ou conflito, diga para levar ao supervisor. Não preveja resultado, não estime chance de êxito e não invente fatos, leis ou jurisprudência."
 )
 REVISAO = "Este caso precisa de revisão do supervisor antes de qualquer encaminhamento."
+
+
+HIPOTESE = "A mensagem só traz perguntas. Tratei o que foi perguntado como hipótese: confirme os fatos com o assistido antes de seguir os alertas."
+
+
+def _relato(perguntas):
+    """Monta o relato da conversa para a camada de contexto.
+    - Se a última mensagem trata de outro tipo de demanda, as anteriores são descartadas (mudança de assunto).
+    - Frases interrogativas não são fatos: só entram quando a conversa não afirma nada."""
+    tipo = lambda t: extracao_demo.extrair(t).get("tipo_demanda") or "outro"
+    atual = tipo(perguntas[-1])
+    if atual != "outro":
+        perguntas = [p for p in perguntas if tipo(p) in (atual, "outro")]
+    frases = [f.strip() for p in perguntas for f in re.split(r"(?<=[.!?])\s+|\n", p) if f.strip()]
+    fatos = [f for f in frases if not f.endswith("?")]
+    return " ".join(fatos or frases), atual, not fatos
 
 
 def _demo(ctx, trechos, lacunas):
@@ -40,10 +56,14 @@ def responder(body, usuario=None):
         raise ValueError("escreva uma pergunta")
     ids = [d for d in body.get("documentos", []) if isinstance(d, str)][:8]
     texto_docs = documentos.texto_completo(ids, usuario)
-    relato = "\n".join(perguntas) + (f"\nDocumentos enviados: {texto_docs[:3000]}" if texto_docs else "")
-    ctx = pipeline.contexto({"relato": relato, "area": body.get("area")})
+    relato, tipo, hipotese = _relato(perguntas)
+    relato += f"\nDocumentos enviados: {texto_docs[:3000]}" if texto_docs else ""
+    ctx = pipeline.contexto({"relato": relato, "area": body.get("area"), "tipo_demanda": tipo})
     trechos, lacunas = documentos.buscar(perguntas[-1], ids, usuario)
-    permitidas = sorted(ctx["fontes"]) + [t["fonte"] for t in trechos]
+    if hipotese:
+        lacunas = [HIPOTESE] + lacunas
+    # "relato" não é fonte no chat: não há triagem salva para abrir.
+    permitidas = sorted(ctx["fontes"] - {"relato"}) + [t["fonte"] for t in trechos]
     if ia.ativo():
         pacote = {"orientacao": ctx["orientacao"], "checklist": ctx["checklist"], "perguntas_pendentes": ctx["perguntas"], "alertas": ctx["gatilhos"],
                   "proximos_passos": ctx["proximos_passos"], "revisao_humana": ctx["revisao_humana"],
@@ -65,7 +85,7 @@ def responder(body, usuario=None):
     else:
         texto = _demo(ctx, trechos, lacunas)
     ocultados = {}
-    texto = guardrails.saida(texto, ocultados)
+    texto = guardrails.saida(texto.replace(" [relato]", ""), ocultados)
     if any(guardrails.injecao(p) for p in perguntas):
         lacunas = lacunas + ["A pergunta contém um pedido para contornar as regras do sistema; ele foi ignorado."]
     citadas = [f for f in permitidas if f"[{f}]" in texto]
