@@ -18,18 +18,24 @@ REVISAO = "Este caso precisa de revisão do supervisor antes de qualquer encamin
 HIPOTESE = "A mensagem só traz perguntas. Tratei o que foi perguntado como hipótese: confirme os fatos com o assistido antes de seguir os alertas."
 
 
-def _relato(perguntas):
+def _relato(perguntas, texto_docs=""):
     """Monta o relato da conversa para a camada de contexto.
     - Se a última mensagem trata de outro tipo de demanda, as anteriores são descartadas (mudança de assunto).
     - Frases interrogativas não são fatos: só entram quando a conversa não afirma nada."""
     tipos = [extracao_demo.extrair(p).get("tipo_demanda") or "outro" for p in perguntas]
     atual = next((t for t in reversed(tipos) if t != "outro"), "outro")  # o assunto vigente é o último identificado
+    if texto_docs and (atual == "outro" or (tipos[-1] == "outro" and PEDE_DOCUMENTO.search(perguntas[-1]))):
+        # Sem assunto na conversa, ou em "analise o documento que enviei": vale o assunto do documento, se ele tiver um.
+        do_doc = extracao_demo.extrair(texto_docs).get("tipo_demanda") or "outro"
+        atual = do_doc if do_doc != "outro" else atual
     perguntas = [p for p, t in zip(perguntas, tipos) if t in (atual, "outro")]
     frases = [f.strip() for p in perguntas for f in re.split(r"(?<=[.!?])\s+|\n", p) if f.strip()]
     fatos = [f for f in map(_afirmado, frases) if f]
     return " ".join(fatos or frases), atual, not fatos
 
 
+PEDE_DOCUMENTO = re.compile(r"(?i)\b(documento|anexo|anexei|arquivo|enviei|pdf|imagem|foto)\b")
+INTERROGATIVA = re.compile(r"(?i)^(e\s+)?(agora\s+)?(o que|como|qual|quais|quando|onde|quanto|quem|por ?qu[eê]|posso|devo|preciso|tenho que|d[aá] para|[eé] poss[ií]vel|cabe|existe|h[aá])\b")
 CONDICIONAL = re.compile(r"(?i)^(e\s+)?(se|caso|quando|supondo|imagine|digamos)\b")
 
 
@@ -38,7 +44,9 @@ def _afirmado(frase):
     hipóteses ("se eu for citada, ...") e perguntas diretas não afirmam nada."""
     if not frase.endswith("?"):
         return frase
-    oracoes = [o.strip() for o in re.split(r"[,;:]\s+", frase)[:-1]]
+    *oracoes, pergunta = [o.strip() for o in re.split(r"[,;:]\s+", frase)]
+    if not INTERROGATIVA.match(pergunta):  # "Fui citada, ou só notificada?" é dúvida, não fato
+        return ""
     return ". ".join(o for o in oracoes if o and not CONDICIONAL.match(o))
 
 
@@ -67,8 +75,10 @@ def responder(body, usuario=None):
         raise ValueError("escreva uma pergunta")
     ids = [d for d in body.get("documentos", []) if isinstance(d, str)][:8]
     texto_docs = documentos.texto_completo(ids, usuario)
-    relato, tipo, hipotese = _relato(perguntas)
-    relato += f"\nDocumentos enviados: {texto_docs[:3000]}" if texto_docs else ""
+    relato, tipo, hipotese = _relato(perguntas, texto_docs)
+    # Documento de outro assunto não entra no relato (misturaria área e polo); seus trechos seguem disponíveis na busca.
+    if texto_docs and (extracao_demo.extrair(texto_docs).get("tipo_demanda") or "outro") in (tipo, "outro"):
+        relato += f"\nDocumentos enviados: {texto_docs[:3000]}"
     ctx = pipeline.contexto({"relato": relato, "area": body.get("area"), "tipo_demanda": tipo})
     trechos, lacunas = documentos.buscar(perguntas[-1], ids, usuario)
     if hipotese:
